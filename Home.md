@@ -1,4 +1,4 @@
-# WHY ?
+# WHY & WHAT ?
 
 <p align="center">
 <a href=""><img src="https://i.imgur.com/vkN4QGX.png" width=220px height=170px></a>
