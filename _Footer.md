@@ -1,1 +1,0 @@
-I really hope people contribute with to make these projects better 😀
