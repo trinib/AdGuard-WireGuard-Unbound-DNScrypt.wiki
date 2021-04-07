@@ -8,7 +8,7 @@
 <p align="center">
 <a href=""><img src="https://i.imgur.com/01ol0ny.png" width=220px height=100px></a>
 
-#### When a website serves you content, you are free to consume that content any which way you'd like. But interfering with the publisher's right to serve or restrict access to copyrighted content in a manner they approve of (access control) is illegal. It's  still the best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con it can make important features and content disappear but open sources like pihole and adguard can specifically find that block and easily be whitelisted.
+#### The best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con, it can make some important features and content disappear but open sources projects like pihole and adguard can specifically find that block and easily be whitelisted.
 
 <p align="center">
 <a href=""><img src="https://i.imgur.com/IhwYky1.png" width=180px height=170px></a>
