@@ -11,11 +11,11 @@
 #### AdBlocker is legal. When a website serves you content, you are free to consume that content any which way you'd like. This isn't even an issue, issue is with the companies or websites that offer ads as a means to keep their online services running. It is the best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con it can make important features and content disappear but open sources like pihole and adguard can specifically find that block and easily be whitelisted.
 
 <p align="center">
-<a href=""><img src="https://i.imgur.com/IhwYky1.png" width=200px height=200px></a>
+<a href=""><img src="https://i.imgur.com/IhwYky1.png" width=180px height=180px></a>
 
 #### A virtual private network (VPN) gives you online privacy and anonymity by creating a private network from a public internet connection. Most important, VPN services establish _`secure and encrypted connections`_ to provide greater privacy than even a secured Wi-Fi hotspot.
 
 <p align="center">
-<a href=""><img src="https://i.imgur.com/vIdOSTJ.png" width=190px height=190px></a>
+<a href=""><img src="https://i.imgur.com/vIdOSTJ.png" width=200px height=200px></a>
 
 #### DNS plays a critical part of almost every aspect of your Internet experience. Every time you visit a website, send an e-mail, or do almost anything on the Internet, DNS is there to help you get to the right place. DNS security is important because it links the domain name to the IP. Internet criminals can exploit these weaknesses and are capable of creating false DNS records. These fake records can trick users into visiting _`fake websites, downloading malicious software, or worse`_. Unlike the DNS servers of your less reliable ISP, Custom DNS like Cloudflare,OpenDns GoogleDns etc., servers store the IP addresses of millions of websites in their cache so it would take less time to resolve your requests. Another huge advantage of using custom DNS is that it blocks phishing websites from loading on your computer.
