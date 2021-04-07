@@ -8,12 +8,12 @@
 <p align="center">
 <a href=""><img src="https://i.imgur.com/01ol0ny.png" width=220px height=100px></a>
 
-#### When a website serves you content, you are free to consume that content any which way you'd like. But interfering with the publisher's right to serve or restrict access to copyrighted content in a manner they approve of (access control) is illegal. It still is the best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con it can make important features and content disappear but open sources like pihole and adguard can specifically find that block and easily be whitelisted.
+#### When a website serves you content, you are free to consume that content any which way you'd like. But interfering with the publisher's right to serve or restrict access to copyrighted content in a manner they approve of (access control) is illegal. It's  still the best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con it can make important features and content disappear but open sources like pihole and adguard can specifically find that block and easily be whitelisted.
 
 <p align="center">
 <a href=""><img src="https://i.imgur.com/IhwYky1.png" width=180px height=170px></a>
 
-#### A virtual private network (VPN) gives you online privacy and anonymity by creating a private network from a public internet connection. Most important, VPN services establish _`secure and encrypted connections`_ to provide greater privacy than even a secured Wi-Fi hotspot.It scrambles, data so that a hacker cannot tell what a person is doing online when attacking with middle man attack or some sorth of sniffing tool.
+#### A virtual private network (VPN) gives you online privacy and anonymity by creating a private network from a public internet connection. Most important, VPN services establish _`secure and encrypted connections`_ to provide greater privacy than even a secured Wi-Fi hotspot. It scrambles data so that a hackers cannot tell what a person is doing online when attacking with middle man attack or some sort of sniffing tool.
 
 <p align="center">
 <a href=""><img src="https://i.imgur.com/vIdOSTJ.png" width=200px height=200px></a>
