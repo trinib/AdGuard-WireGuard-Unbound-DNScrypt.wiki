@@ -11,7 +11,7 @@
 #### AdBlocker is legal. When a website serves you content, you are free to consume that content any which way you'd like. This isn't even an issue, issue is with the companies or websites that offer ads as a means to keep their online services running. It is the best way to get rid of _`intrusive ads and online tracking, and to protect your computer from malware`_. It will deal with annoying banners, pop-ups and video ads once and for all. Privacy Protection hides your data from the multitude of trackers and activity analyzers that swarm the web it can also block advertisements in unconventional locations, such as on Android, iOS and smart TVs. Only Con it can make important features and content disappear but open sources like pihole and adguard can specifically find that block and easily be whitelisted.
 
 <p align="center">
-<a href=""><img src="https://i.imgur.com/IhwYky1.png" width=180px height=180px></a>
+<a href=""><img src="https://i.imgur.com/IhwYky1.png" width=180px height=170px></a>
 
 #### A virtual private network (VPN) gives you online privacy and anonymity by creating a private network from a public internet connection. Most important, VPN services establish _`secure and encrypted connections`_ to provide greater privacy than even a secured Wi-Fi hotspot.
 
