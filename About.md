@@ -1,4 +1,4 @@
-<h1 align="center">▂▂WHY🤔 & WHAT😕▂▂</h1>
+<h1 align="center">WHY🤔 & WHAT😕</h1>
 
 <p align="center">
     <img src="https://i.imgur.com/s7IUrez.gif">
