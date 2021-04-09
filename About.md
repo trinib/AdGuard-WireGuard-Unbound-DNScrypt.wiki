@@ -4,9 +4,6 @@
     <img src="https://i.imgur.com/s7IUrez.gif">
 </p>
 
-<p align="center">
-<a href=""><img src="https://i.imgur.com/vkN4QGX.png" width=220px height=170px></a>
-
 #### I thought I’d create a guide on these network security projects because _`we are in more and more risk of falling victim of data theft and sabotage network security`_. Network security helps protect your workstations from harmful spyware and viruses. It's important to note that enhanced browsing security is vital for everyone for everyday use. Keeping files free from infection is particularly important in today’s collaborative workplace. If an unauthorized user gains access to your computer, they have the potential to steal valuable information, including your identity and cause permanent damage to your computer's system.
 
 <p align="center">
