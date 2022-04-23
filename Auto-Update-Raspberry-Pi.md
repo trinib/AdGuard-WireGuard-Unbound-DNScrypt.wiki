@@ -1,0 +1,24 @@
+### Create auto-update script 
+
+Open new script file called update and copy&paste script[<a href="https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/update.sh"><b>click here</b></a>]
+```
+sudo nano update.sh
+```
+Set permission
+```
+sudo chmod 700 update.sh
+```
+Open cron file by entering in command line `crontab -e`, copy&paste job command line below at the bottom of cron file and save.
+```
+0 3 * * WED sudo ./update.sh 2>&1 >/home/pi/updatelog
+```
+Pi will now update every Wednesday at 3am. Or you can go to https://crontab.guru/ and set your own time schedule.
+
+Adjust Pi's date/timezone enter in terminal:
+```
+sudo dpkg-reconfigure tzdata
+```
+_or set manually_
+```
+sudo date -s "25 DEC 2012 11:14:00"
+```
