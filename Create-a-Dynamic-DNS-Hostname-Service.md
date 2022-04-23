@@ -140,7 +140,7 @@ DONE !
 DONE !
 
 ### Optional:
-#### Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
+Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
         
     daemon=5m
     timeout=10
