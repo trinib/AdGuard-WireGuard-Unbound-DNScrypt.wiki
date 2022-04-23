@@ -11,7 +11,7 @@ Go to https://github.com/cloudflare/cloudflared/releases , right click on `cloud
 
     wget https://github.com/cloudflare/cloudflared/releases/download/2021.12.4/cloudflared-linux-arm
  
-Rename and copy the cloudflared file to /usr/local/bin/ and update permissions:
+### Rename and copy the cloudflared file to /usr/local/bin/ and update permissions:
   
     sudo cp cloudflared-linux-arm /usr/local/bin/cloudflared && sudo chmod +x /usr/local/bin/cloudflared
  
