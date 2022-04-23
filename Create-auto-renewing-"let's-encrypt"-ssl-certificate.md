@@ -1,0 +1,2 @@
+## To do 
+ - [ ] A free SSL certificate if you are using AdGuard Home on a VPS (Virtual private server) to make connection secure and data safe. In this case your DNS resolver (AdGuard Home) resides outside your network, and your DNS requests have better be protected from the third parties.
