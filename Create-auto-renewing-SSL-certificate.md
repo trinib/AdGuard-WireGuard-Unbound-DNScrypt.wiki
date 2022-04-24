@@ -1,5 +1,5 @@
 <h1 align="center">
-A free SSL certificate
+A free <a href="https://www.google.com/search?q=What+is+purpose+of+SSL+certificate%3F&client=firefox-b-d&sxsrf=APq-WBsi9wVR8QaPcOuMXEpKVMqtOxrI-A%3A1650799271342&ei=pzJlYvDEFJbUkPIP48mPkAY&ved=0ahUKEwiwtKfByqz3AhUWKkQIHePkA2IQ4dUDCA0&uact=5&oq=What+is+purpose+of+SSL+certificate%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjIGCAAQFhAeOgcIABBHELADOgcIABCwAxBDOgoIABDkAhCwAxgBOhUILhDHARCvARDUAhDIAxCwAxBDGAI6EgguEMcBENEDEMgDELADEEMYAkoECEEYAEoECEYYAVC7AVi7AWDnBGgBcAF4AIABbYgBbZIBAzAuMZgBAKABAqABAcgBE8ABAdoBBggBEAEYCdoBBggCEAEYCA&sclient=gws-wiz"><b>SSL certificate</b></a>
 
 <p align="center">
 <a href="https://letsencrypt.org/"><b>Let's Encrypt</b></a> or <a href="https://zerossl.com/"><b>ZeroSSL</b></a>
@@ -44,7 +44,7 @@ For letsencrypt.org _[staging](https://letsencrypt.org/docs/staging-environment/
 ```
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server letsencrypt --preferred-chain "(STAGING) Pretend Pear X1"
 ```
-<h2 align="center"><img src="https://i.imgur.com/CL8Wszw.png" width= "60%"></h2>
+<h1 align="center"><img src="https://i.imgur.com/CL8Wszw.png" width= "65%"></h1>
 
 
 Go to AdGuard Home admin panel encryption settings:
