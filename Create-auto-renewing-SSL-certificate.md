@@ -5,8 +5,6 @@ A free <a href="https://www.google.com/search?q=What+is+purpose+of+SSL+certifica
 <a href="https://letsencrypt.org/"><b>Let's Encrypt</b></a> or <a href="https://zerossl.com/"><b>ZeroSSL</b></a>
 <h2 align="center"><img src="https://i.imgur.com/HpKwGQX.png" width="200">&nbsp;&nbsp;<img src="https://i.imgur.com/LIjs4f3.png" width= "200"></h2>
 
-<h2 align="center"><img src="https://i.imgur.com/glcNifd.gif" width= "700"></h2>
-
 ### [An ACME Shell script](https://github.com/acmesh-official/acme.sh) - A pure Unix shell script implementing ACME client protocol 
 
 Install script:
