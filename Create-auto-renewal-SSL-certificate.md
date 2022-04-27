@@ -15,6 +15,17 @@ curl https://get.acme.sh | sh -s email=my@example.com
 ```
 `IMPORANT:`_After the installation, you must close the current terminal and reopen it to make the alias take effect._
 
+**acme.sh is in constant development, so it's strongly recommended to use the latest code**
+
+Enable auto upgrade:
+```
+acme.sh --upgrade --auto-upgrade
+```
+Disable auto upgrade:
+```
+acme.sh --upgrade --auto-upgrade 0
+```
+
 #
 **Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-Dynamic-DNS-Hostname-Service))**
 
