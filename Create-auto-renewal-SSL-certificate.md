@@ -5,7 +5,7 @@ A free <a href="https://www.google.com/search?q=What+is+purpose+of+SSL+certifica
 <a href="https://letsencrypt.org/"><b>Let's Encrypt</b></a> or <a href="https://zerossl.com/"><b>ZeroSSL</b></a>
 <h2 align="center"><img src="https://i.imgur.com/LIjs4f3.png" width="200">&nbsp;&nbsp;<img src="https://i.imgur.com/HpKwGQX.png" width= "200" height="55"></h2>
 
-<h2 align="center"><img src="https://user-images.githubusercontent.com/18756975/165405064-66f353da-5f9f-4d96-9199-659cdedaa6c7.gif" width= "730" height="400"></h2>
+<h2 align="center"><img src="https://user-images.githubusercontent.com/18756975/165405064-66f353da-5f9f-4d96-9199-659cdedaa6c7.gif" width= "720"</h2>
 
 ### [An ACME Shell script](https://github.com/acmesh-official/acme.sh) - A pure Unix shell script implementing ACME client protocol 
 
@@ -15,7 +15,8 @@ curl https://get.acme.sh | sh -s email=my@example.com
 ```
 `IMPORANT:`_After the installation, you must close the current terminal and reopen it to make the alias take effect._
 
-**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu domain](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-Dynamic-DNS-Hostname-Service))**
+#
+**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-Dynamic-DNS-Hostname-Service))**
 
 Get Dynu API credentials from your [Dynu account](https://www.dynu.com/en-US/ControlPanel/APICredentials):
 <h2 align="center"><img src="https://i.imgur.com/XdJkNLg.png" width= "700"></h2>
