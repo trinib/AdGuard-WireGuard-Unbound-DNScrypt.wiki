@@ -1,5 +1,5 @@
 
-<h1 align="center"><b>Creating Dynamic DNS Hostname Service</b></a></h1>
+<h1 align="center"><b>Create a DNS domain hostname</b></a></h1>
 
 <p align="center">
 <b>You can choose any of these websites:</b>
@@ -99,9 +99,7 @@ Need to use a `update URL` command script method for IPv6 because DDclient do no
 14. Add the following to the bottom of the crontab:
  
         */5 * * * * sudo /home/pi/dynu.sh >/dev/null 2>&1
- 
-        
-#       
+      
 DONE !
 #     
 # FREEDNS
@@ -168,4 +166,5 @@ Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below 
 
 `New` Update Interface v2 recently added [[click here](https://freedns.afraid.org/dynamic/v2/)]
 
+<br>
 DONE !
