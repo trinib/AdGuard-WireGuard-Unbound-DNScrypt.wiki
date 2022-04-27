@@ -64,11 +64,17 @@ _It will show to a setup screen, keep pressing enter until installation is done.
 
        sudo systemctl restart ddclient && sudo systemctl start ddclient
  
-**Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external ip you had)_**
+Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external ip you had or manually change it to something random in dynu settings before)_
  
 ### IPv6
 
-Need to use a `update URL` command script method for IPv6 because DDclient do not update it when it changes.
+#### `IMPORTANT:` In some commands pi default home directory is used. If using other Linux distro, you need change it to the correct directory for that system.
+For example: 
+```
+/home/(root, username etc)
+```
+
+Need to use a `update URL` command script method for IPv6 because DDclient do not update it when it changes(let me know if it does).
  
 9. Need to create a scipt file to update dns service:
 
@@ -137,9 +143,11 @@ DONE !
        */5 * * * * sudo /home/pi/free.sh >/dev/null 2>&1
   
 #        
-DONE !
 
 ### Optional:
+
+If you want IPv6 AAA records you need additional steps. [[click here](https://freedns.afraid.org/reverse/instructions.php)]
+
 Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
         
     daemon=5m
@@ -157,3 +165,7 @@ Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below 
     login=YOUR FREEDNS LOGIN
     password=YOUR FREEDNS PASSWORD
     your.freedns.domain
+
+`New` Update Interface v2 recently added [[click here](https://freedns.afraid.org/dynamic/v2/)]
+
+DONE !
