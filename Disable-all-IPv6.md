@@ -38,4 +38,7 @@
 **6.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
 #
 
+**7.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
+#
+
 ***_Reboot pi_***
