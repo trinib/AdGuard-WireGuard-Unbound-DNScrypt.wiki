@@ -1,4 +1,4 @@
-### Create auto-update script 
+### Create auto-update script for linux
 
 Open new script file called update and copy&paste script[<a href="https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/update.sh"><b>click here</b></a>]
 ```
@@ -22,3 +22,9 @@ _or set manually_
 ```
 sudo date -s "25 DEC 2012 11:14:00"
 ```
+
+### `Other methods`
+
+#### Use unattended-upgrades or cron and aptitude
+
+https://help.ubuntu.com/community/AutomaticSecurityUpdates
