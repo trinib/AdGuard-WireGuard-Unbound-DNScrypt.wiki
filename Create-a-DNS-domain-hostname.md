@@ -1,5 +1,5 @@
 
-<h1 align="center"><b>Create a DNS domain hostname</b></a></h1>
+<h1 align="center"><b>Dynamic DNS service</b></a></h1>
 
 <p align="center">
 <b>You can choose any of these websites:</b>
@@ -168,3 +168,9 @@ Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below 
 
 <br>
 DONE !
+
+#
+
+PS: you can use Duck DNS also 
+
+Update url command for script : `echo url="https://www.duckdns.org/update?domains=domainname&token=YOURVALUE" | curl -k -o /home/pi/duck.log -K -`
