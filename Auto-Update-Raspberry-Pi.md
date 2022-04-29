@@ -1,6 +1,6 @@
 ### Create auto-update script for linux
 
-Open new script file called update and copy&paste script[<a href="https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/update.sh"><b>click here</b></a>]
+Open new script file called update and copy&paste script[<a href="https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_pi.sh"><b>click here</b></a>]
 ```
 sudo nano update.sh
 ```
