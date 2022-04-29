@@ -7,7 +7,11 @@
 <a href="https://www.dynu.com/"><img src="https://i.imgur.com/0MUVjFU.png" width=220px height=60px></a>
 <p align="center">
 <a href="https://freedns.afraid.org/"><img src="https://i.imgur.com/wu29VlI.pngg" width=220px height=60px></a>
+<p align="center">
+<a href="https://www.duckdns.org/"><img src="https://i.imgur.com/avh2ROy.png" width=220px height=60px></a>
 
+#    
+In some commands Pi default home directory is used(/home/pi/). If using other Linux distro, you need change it to the correct directory for that system.<br>For example: `/root, username etc or try ~/`
 #        
 # DYNUDNS 
 
@@ -67,12 +71,6 @@ _It will show to a setup screen, keep pressing enter until installation is done.
 Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external ip you had or manually change it to something random in dynu settings before)_
  
 ### IPv6
-
-#### `IMPORTANT:` In some commands pi default home directory is used. If using other Linux distro, you need change it to the correct directory for that system.
-For example: 
-```
-/home/(root, username etc)
-```
 
 Need to use a `update URL` command script method for IPv6 because DDclient do not update it when it changes(let me know if it does).
  
@@ -144,33 +142,71 @@ DONE !
 
 ### Optional:
 
-If you want IPv6 AAA records you need additional steps. [[click here](https://freedns.afraid.org/reverse/instructions.php)]
+- Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
+```       
+daemon=5m
+timeout=10
+syslog=no # log update msgs to syslog
+#mail=root # mail all msgs to root
+#mail-failure=root # mail failed update msgs to root
+pid=/var/run/ddclient.pid # record PID in file.
+ssl=yes # use ssl-support. Works with
+# ssl-library
 
-Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
-        
-    daemon=5m
-    timeout=10
-    syslog=no # log update msgs to syslog
-    #mail=root # mail all msgs to root
-    #mail-failure=root # mail failed update msgs to root
-    pid=/var/run/ddclient.pid # record PID in file.
-    ssl=yes # use ssl-support. Works with
-    # ssl-library
+use=if, if=eth0
+server=freedns.afraid.org
+protocol=freedns
+login=YOUR FREEDNS LOGIN
+password=YOUR FREEDNS PASSWORD
+your.freedns.domain
+```
 
-    use=if, if=eth0
-    server=freedns.afraid.org
-    protocol=freedns
-    login=YOUR FREEDNS LOGIN
-    password=YOUR FREEDNS PASSWORD
-    your.freedns.domain
+- Use cron script 
+<p align="center">
+ <img src="https://i.imgur.com/oAtvCHB.png">
 
-`New` Update Interface v2 recently added [[click here](https://freedns.afraid.org/dynamic/v2/)]
+`New` Cron script(Update Interface v2) recently added [[click here](https://freedns.afraid.org/dynamic/v2/)]
 
 <br>
 DONE !
 
-#
+#       
+# DUCKDNS
 
-PS: you can use Duck DNS also 
+1. Create account at https://www.duckdns.org/
 
-Update url command for script : `echo url="https://www.duckdns.org/update?domains=domainname&token=YOURVALUE" | curl -k -o /home/pi/duck.log -K -`
+2. Verfy reCAPTCHA and add any domain name
+
+<p align="center">
+ <img src="https://i.imgur.com/K8m6Jhf.jpg">
+
+3. We need to make a sh file to update dns service:
+
+       sudo nano duck.sh
+
+4. Copy&Paste this line but with your own domain name and token :
+
+       echo url="https://www.duckdns.org/update?domains=YOURDOMAIN&token=YOURVALUE" | curl -k -o /home/pi/duck.log -K -
+
+ * Get token on the site main page
+
+<p align="center">
+ <img src="https://i.imgur.com/zG47ril.jpg">
+
+5. Set permission to the file :
+
+       sudo chmod 700 duck.sh
+
+6. Run this command to check if duckdns updated and go to https://www.duckdns.org/ and under `CHANGED`, you will see time updated
+
+       sudo /home/pi/duck.sh
+
+7. Use a cron job to make the script run every 5 minutes
+
+        sudo crontab -e
+
+    Add the following to the bottom of the crontab: 
+
+        */5 * * * * sudo /home/pi/duck.sh >/dev/null 2>&1        
+
+DONE !
