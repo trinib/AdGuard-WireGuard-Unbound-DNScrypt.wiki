@@ -5,7 +5,7 @@
 - <a href="https://www.vpnranks.com/blog/wireguard-vs-openvpn/"><b>OpenVPN vs WireguardVPN</b></a>
  
 #
-**Before installing OpenVPN**, if you do not have a static ip you need to get a free `Dynamic DNS Subdomain` or else your external IP address most likely changes dynamically from your ISP ever so often and for that reason you'll need to set up a dynamic DNS service[**<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-Dynamic-DNS-Hostname-Service"><b>click here</b></a>**]. Or else skip the step.
+**Before installing OpenVPN**, if you do not have a static ip you need to get a free `Dynamic DNS Subdomain` or else your external IP address most likely changes dynamically from your ISP ever so often and for that reason you'll need to set up a dynamic DNS service[**<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname"><b>click here</b></a>**]. Or else skip the step.
 
 
 You also need to set up port fowarding on your router to access OpenVPN network anywhere like a coffee shop hotspot and even from mobile data tethering.
