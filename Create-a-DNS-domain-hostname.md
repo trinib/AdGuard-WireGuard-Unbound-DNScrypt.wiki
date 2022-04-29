@@ -11,7 +11,7 @@
 <a href="https://www.duckdns.org/"><img src="https://i.imgur.com/avh2ROy.png" width=220px height=60px></a>
 
 #    
-In some commands Pi default home directory is used(/home/pi/). If using other Linux distro, you need to change it to the correct directory for that system.<br>For example: `/root, username etc`
+In some commands Pi default home directory is used(/home/pi). If using other Linux distro, you need to change it to the correct directory for that system.<br>For example: `home/username or /root`
 #        
 # DYNUDNS 
 
@@ -180,7 +180,7 @@ DONE !
 <p align="center">
  <img src="https://i.imgur.com/K8m6Jhf.jpg">
 
-3. We need to make a sh file to update dns service:
+3. Create a script to update DNS service:
 
        sudo nano duck.sh
 
