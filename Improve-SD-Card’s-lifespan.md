@@ -19,3 +19,9 @@ sudo wget -O /usr/share/keyrings/azlux-archive-keyring.gpg  https://azlux.fr/rep
 sudo apt update
 sudo apt install log2ram
 ```
+
+Check status
+```
+systemctl status log2ram
+```
+![p](https://i.imgur.com/ZPR9JhP.png)
