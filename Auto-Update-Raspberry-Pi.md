@@ -10,7 +10,7 @@ sudo chmod 700 update.sh
 ```
 Open cron file by entering in command line `crontab -e`, copy&paste job command line below at the bottom of cron file and save.
 ```
-0 3 * * WED sudo ./update.sh 2>&1 >/home/pi/updatelog
+0 3 * * WED sudo ./update.sh 2>&1 >~/updatelog
 ```
 Pi will now update every Wednesday at 3am. Or you can go to https://crontab.guru/ and set your own time schedule.
 
