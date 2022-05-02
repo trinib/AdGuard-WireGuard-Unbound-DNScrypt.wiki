@@ -1,6 +1,5 @@
-### Create AdGuard Home update script (ARM64)
+### Create AdGuard Home update script
 
-If using different system, edit lines(4,22) accordingly.
 
 Open a new script file and copy&paste script [[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_adguard.sh)]
 ```
