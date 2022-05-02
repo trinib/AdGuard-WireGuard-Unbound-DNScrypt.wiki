@@ -10,8 +10,10 @@
 <p align="center">
 <a href="https://www.duckdns.org/"><img src="https://i.imgur.com/avh2ROy.png" width=220px height=60px></a>
 
-#    
-In some commands Pi default home directory is used(/home/pi). If using other Linux distro, you need to change it to the correct directory for that system.<br>For example: `home/username or /root`
+#
+`OPTIONAL:`Logs are set to save in Pi's home directory(/home/pi).
+If using other OS, change location.<br>For example: `home/username or /root`
+
 #        
 # DYNUDNS 
 
