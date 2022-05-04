@@ -1,5 +1,5 @@
 <p align="center">
- <img src="https://i.imgur.com/rbdy7w7.png" width=220px height=100px>
+ <img src="https://i.imgur.com/rbdy7w7.png" width=220px height=100px><br>Contains the command-line client for Cloudflare Tunnel, a tunneling daemon that proxies traffic from the Cloudflare network to your origins. This daemon sits between Cloudflare network and your origin (e.g. a webserver). Cloudflare attracts client requests and sends them to you via this daemon, without requiring you to poke holes on your firewall --- your origin can remain as closed as possible
 
 ### Download cloudflared ARM
 <details><summary><b>For 32bit OS</b></summary>
