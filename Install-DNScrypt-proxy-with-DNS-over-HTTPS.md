@@ -82,4 +82,4 @@ Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and add the following 
   forward-addr: 127.0.0.1@53000
   forward-addr: ::1@53000
 ```
-`IMPORTANT:`DNScrypt and Stubby are both set to run as a forwarder and can cannot be used together which results in redundant caching.
+`IMPORTANT:`DNScrypt and Stubby are both set to run as a forwarder and cannot be used together which results in redundant caching.
