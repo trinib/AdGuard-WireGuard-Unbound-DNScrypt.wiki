@@ -1,13 +1,14 @@
 <p align="center">
  <img src="https://i.imgur.com/rbdy7w7.png" width=220px height=100px><br>Contains the command-line client for Cloudflare Tunnel, a tunneling daemon that proxies traffic from the Cloudflare network to your origins. This daemon sits between Cloudflare network and your origin (e.g. a webserver). Cloudflare attracts client requests and sends them to you via this daemon, without requiring you to poke holes on your firewall --- your origin can remain as closed as possible
 
-### Download cloudflared ARM
+### Download Cloudflared
+_(This is for [arm](https://www.google.com/search?q=What+are+ARM+processors+used+for%3F&client=firefox-b-d&sxsrf=ALiCzsaxd4GSi9LGkR6vHPYofk95Y6ivFw%3A1651827266261&ei=QuJ0YuPUD8O4qtsP0vqmoA4&ved=0ahUKEwjj_b2LwMr3AhVDnGoFHVK9CeQQ4dUDCA0&uact=5&oq=What+are+ARM+processors+used+for%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCCMQsAMQJzoHCAAQRxCwAzoHCAAQsAMQQzoKCAAQ5AIQsAMYAToVCC4QxwEQ0QMQ1AIQyAMQsAMQQxgCOhIILhDHARDRAxDIAxCwAxBDGAJKBAhBGABKBAhGGAFQlwJYlwJg1AhoAXABeACAAYIBiAGCAZIBAzAuMZgBAKABAqABAcgBE8ABAdoBBggBEAEYCdoBBggCEAEYCA&sclient=gws-wiz) architecture package, if using [amd](https://www.google.com/search?q=what+is+amd+processor&client=firefox-b-d&sxsrf=ALiCzsbyn1nKhulclzmSToEgBNDZ2axZmA%3A1651827409751&ei=0eJ0Yp69LcisqtsPuqO62AI&oq=what+amd+processor&gs_lcp=Cgdnd3Mtd2l6EAEYADIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeOgQIABANSgQIQRgASgQIRhgAUABYrRBghRxoAHABeACAAYYBiAH3BJIBAzAuNZgBAKABAcABAQ&sclient=gws-wiz) download correct package)_
 <details><summary><b>For 32bit OS</b></summary>
 <p>
 
-Download cloudflared ARM 32bit and extract it:
+Download Cloudflared ARM 32bit:
  
-Go to https://github.com/cloudflare/cloudflared/releases , right click on `cloudflared-linux-arm` and copy link. In terminal type **"wget copiedlink"** . For example :
+Go to https://github.com/cloudflare/cloudflared/releases , right click on `cloudflared-linux-arm` and copy link. In terminal type **"wget copiedlink"** . For example:
 
     wget https://github.com/cloudflare/cloudflared/releases/download/2021.12.4/cloudflared-linux-arm
  
@@ -15,7 +16,6 @@ Rename and copy the cloudflared file to /usr/local/bin/ and update permissions:
   
     sudo cp cloudflared-linux-arm /usr/local/bin/cloudflared && sudo chmod +x /usr/local/bin/cloudflared
  
-Done!
 </p>
  </details>
 
@@ -23,7 +23,7 @@ Done!
 <details><summary><b>For 64bit OS</b></summary>
 <p>
 
-Download cloudflared ARM 64bit and extract it :
+Download Cloudflared ARM 64bit:
  
 Go to https://github.com/cloudflare/cloudflared/releases , right click on `cloudflared-linux-arm64` and copy link. In terminal type **"wget copiedlink"** . For example :
  
@@ -33,12 +33,12 @@ Rename and copy the cloudflared file to /usr/local/bin/ and update permissions:
   
     sudo cp cloudflared-linux-arm64 /usr/local/bin/cloudflared && sudo chmod +x /usr/local/bin/cloudflared
   
-Done!
+
 </p>
  </details>
 
 #
-Check version (after installing cloudflared 64bit or 32bit):
+Check version (after installing Cloudflared 64bit or 32bit):
     
     cloudflared -v
     
@@ -55,7 +55,7 @@ Download and save the cloudflared config file to /etc/default:
     
     cd /etc/default && sudo wget https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/cloudflared
 
-Set correct permissions on cloudflared:
+Set correct permissions:
 
     sudo chown cloudflared:cloudflared /etc/default/cloudflared && sudo chown cloudflared:cloudflared /usr/local/bin/cloudflared
 
