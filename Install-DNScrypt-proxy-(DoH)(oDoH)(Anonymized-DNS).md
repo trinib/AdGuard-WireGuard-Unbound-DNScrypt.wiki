@@ -1,0 +1,172 @@
+<p align="center">
+ <img src="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/logo.svg"><br><a href="https://github.com/DNSCrypt/dnscrypt-proxy"><b>DNScrypt</b></a> is a flexible DNS proxy, with support for modern encrypted DNS protocols such as DNSCrypt v2, DNS-over-HTTPS, Anonymized DNSCrypt and Oblivious DoH
+
+### Download DNSCrypt
+_(Currently using package for [arm](https://www.google.com/search?q=What+are+ARM+processors+used+for%3F&client=firefox-b-d&sxsrf=ALiCzsaxd4GSi9LGkR6vHPYofk95Y6ivFw%3A1651827266261&ei=QuJ0YuPUD8O4qtsP0vqmoA4&ved=0ahUKEwjj_b2LwMr3AhVDnGoFHVK9CeQQ4dUDCA0&uact=5&oq=What+are+ARM+processors+used+for%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCCMQsAMQJzoHCAAQRxCwAzoHCAAQsAMQQzoKCAAQ5AIQsAMYAToVCC4QxwEQ0QMQ1AIQyAMQsAMQQxgCOhIILhDHARDRAxDIAxCwAxBDGAJKBAhBGABKBAhGGAFQlwJYlwJg1AhoAXABeACAAYIBiAGCAZIBAzAuMZgBAKABAqABAcgBE8ABAdoBBggBEAEYCdoBBggCEAEYCA&sclient=gws-wiz) platforms. If using [amd](https://www.google.com/search?q=what+is+amd+processor&client=firefox-b-d&sxsrf=ALiCzsbyn1nKhulclzmSToEgBNDZ2axZmA%3A1651827409751&ei=0eJ0Yp69LcisqtsPuqO62AI&oq=what+amd+processor&gs_lcp=Cgdnd3Mtd2l6EAEYADIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeOgQIABANSgQIQRgASgQIRhgAUABYrRBghRxoAHABeACAAYYBiAH3BJIBAzAuNZgBAKABAcABAQ&sclient=gws-wiz) or a other platform, please download <b>correct</b> package)_
+
+<details><summary><b>For 32bit OS</b></summary>
+<p>
+
+Download package:
+ 
+Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
+```
+wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm-2.1.1.tar.gz
+```
+Extract(use `ls` command to see name of package):
+```
+tar -xf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
+```
+Go to the package directory and create dnscrypt-proxy configuration file:
+```
+cd linux-arm && sudo nano dnscrypt-proxy.toml
+```
+
+</p>
+ </details>
+
+
+<details><summary><b>For 64bit OS</b></summary>
+<p>
+
+Download package:
+ 
+Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm64-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
+```
+wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm64-2.1.1.tar.gz
+```
+Extract(use `ls` command to see name of package):
+```
+tar -xf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
+```
+Go to the package directory and create dnscrypt-proxy configuration file:
+```
+cd linux-arm64 && sudo nano dnscrypt-proxy.toml
+```
+
+</p>
+ </details>
+
+#
+#### With Unbound
+If using with **_Unbound_**, run DNScrypt-proxy as a forwarder for a local DNS cache if not using it's cache feature, otherwise, every single query will make a round-trip to the upstream resolver which is redundant caching. 
+
+In order to forward queries from a local DNS cache, it should listen on a port different from the `default 53`, DNS cache itself needs to listen on 53(using by Unbound) and query DNScrypt-proxy on a different port. <br>For example:
+
+```
+listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
+```
+
+#### Some ways of usage:
+- DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
+- DNS-over-HTTPS[DNSencrypt] with anonymized DNS
+- DNS-over-HTTPS[DNSencrypt]&[Cloudflare] and anonymized DNS
+- [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default) 
+
+
+This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
+
+Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, edit to suite)_:
+
+```py
+### More info about dnscrypt-proxy configuration settings
+## go to: https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
+
+### List of local addresses and ports to listen to. Can be IPv4 and/or IPv6.
+### Example with both IPv4 and IPv6:
+## listen_addresses = ['127.0.0.1:53', '[::1]:53']
+## To listen to all IPv4 addresses, use `listen_addresses = ['0.0.0.0:53']`
+## To listen to all IPv4+IPv6 addresses, use `listen_addresses = ['[::]:53']`
+listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
+
+### Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 connectivity
+ipv6_servers = true
+block_ipv6 = false
+
+### Enable a DNS cache to reduce latency and outgoing traffic(set false if using Unbound)
+cache = false
+
+### Use servers implementing the specific protocol
+dnscrypt_servers = false
+odoh_servers = false
+doh_servers = true
+
+### For oDoH, REPLACE cloudflare/cloudflare-ipv6 with 'odoh-cloudflare'
+### For DoH(dnscrypt) and anonymized dns REPLACE cloudflare/cloudflare-ipv6 with 'dnscrypt.ca-1'
+### For DoH(dnscrypt) and anonymized dns with Cloudflare only ADD 'dnscrypt.ca-1' to server_names
+### You can choose other public resolvers that supports anonymizing DNS 
+## and is fastest for you: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+server_names = ['cloudflare', 'cloudflare-ipv6']
+
+### Servers ###
+### For more sources and resolvers: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/DNS-server-sources
+[sources]
+  [sources.'public-resolvers']
+  url = 'https://download.dnscrypt.info/resolvers-list/v2/public-resolvers.md'
+  cache_file = '/var/cache/dnscrypt-proxy/public-resolvers.md'
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  refresh_delay = 72
+  prefix = ''
+
+### Anonymized DNS relays ####
+  [sources.'relays']
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md', 'https://download.dnscrypt.info/resolvers-list/v3/relays.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/relays.md']
+  cache_file = '/var/cache/dnscrypt-proxy/relays.md'
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  refresh_delay = 72
+  prefix = ''
+
+### oDoH server and relay is already set here. For more servers and relays 
+## go to: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH
+### For DoH(dnscrypt) server with anonymized DNS replace odoh-cloudflare with 'dnscrypt.ca-1'
+### For DoH(dnscrypt) relays set to ['*'] for random server(could get a slow 1) 
+## or choose fastest for you: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/relays.md
+[anonymized_dns]
+routes = [
+    { server_name='odoh-cloudflare', via=['odohrelay-koki-ams', 'odohrelay-crypto-sx']}
+]
+
+### ODoH (Oblivious DoH) servers and relays ###
+  [sources.'odoh-servers']
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-servers.md', 'https://download.dnscrypt.info/resolvers-list/v3/odoh-servers.md']
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  cache_file = '/var/cache/dnscrypt-proxy/odoh-servers.md'
+  refresh_delay = 72
+  prefix = ''
+  [sources.'odoh-relays']
+  urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-relays.md', 'https://download.dnscrypt.info/resolvers-list/v3/odoh-relays.md']
+  minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+  cache_file = '/var/cache/dnscrypt-proxy/odoh-relays.md'
+  refresh_delay = 72
+  prefix = ''
+
+[query_log]
+  file = '/var/log/dnscrypt-proxy/query.log'
+
+[nx_log]
+  file = '/var/log/dnscrypt-proxy/nx.log'
+```
+
+Install and start the proxy as a system service:
+```
+./dnscrypt-proxy -service install && ./dnscrypt-proxy -service start
+```
+
+Check status:
+```
+sudo systemctl status dnscrypt-proxy.service
+```
+
+Example of oDoH(Oblivious DoH) results:
+
+![Preview](https://i.imgur.com/J8RIpI9.png)
+
+#### Configure Unbound to forward queries from DNScrypt
+Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and add the following to forward-zones:
+```
+  forward-addr: 127.0.0.1@5353
+  forward-addr: ::1@5353
+```
+`IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
+
+#### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
