@@ -6,7 +6,7 @@ The new firewall for the modern Internet. <a href="https://nextdns.io/"><b>NextD
 
 #
 
-Can only use one DNS security at a time (DoH or DoT)
+Can only use one DNS security protocol at a time (DoH or DoT)
 
 ### DNS over TLS
 
