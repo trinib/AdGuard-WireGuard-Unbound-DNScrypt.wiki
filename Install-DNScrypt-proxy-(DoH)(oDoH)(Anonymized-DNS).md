@@ -51,7 +51,7 @@ cd linux-arm64 && sudo nano dnscrypt-proxy.toml
 #### With Unbound
 If using with **_Unbound_**, run DNScrypt-proxy as a forwarder for a local DNS cache if not using it's cache feature, otherwise, every single query will make a round-trip to the upstream resolver which is redundant caching. 
 
-In order to forward queries from a local DNS cache, it should listen on a port different from the `default 53`, DNS cache itself needs to listen on 53(using by Unbound) and query DNScrypt-proxy on a different port. <br>For example:
+In order to forward queries from a local DNS cache, it should listen on a port different from the [`default 53`](https://www.google.com/search?q=what+is+port+53&client=firefox-b-d&sxsrf=ALiCzsbN74O_KOObOg1eighSx67R1o7pBA%3A1651921898862&ei=6lN2YrKnNLHMwbkP6dim2Aw&ved=0ahUKEwiyxOnPoM33AhUxZjABHWmsCcsQ4dUDCA0&uact=5&oq=what+is+port+53&gs_lcp=Cgdnd3Mtd2l6EAMyBAgjECcyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQ6BwgAEEcQsAM6BwgjEOoCECc6CggAELEDEIMBEEM6CAgAEIAEELEDOggIABCxAxCDAToLCAAQgAQQsQMQgwE6BwgjELECECc6BwguEIAEEAo6BwgAEIAEEAo6BAgAEEM6CgguEIAEENQCEAo6BQgAELEDOgUIABCRAjoFCC4QgARKBAhBGABKBAhGGABQiAFYsC5goS9oBXABeAGAAagCiAGSEJIBBjEuMTUuMZgBAKABAbABCsgBCMABAQ&sclient=gws-wiz), DNS cache itself needs to listen on 53(using by Unbound) and query DNScrypt-proxy on a different port. <br>For example:
 
 ```
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
@@ -169,4 +169,10 @@ Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and add the following 
 ```
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
+Although with Stubby not installed, still comment(#) out its forwarding address from unbound.conf:
+```
+# Forward to stubby
+# forward-addr: 127.0.0.1@8053
+# forward-addr: ::1@8053
+```
 #### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
