@@ -91,15 +91,17 @@ dnscrypt_servers = false
 odoh_servers = false
 doh_servers = true
 
+### You can choose other servers from public resolver list that is fastest for you
+##go to: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+##(not all servers support anonymized DNS feature). Using dnscrypt.ca-1 as example that supports it
+
 ### For oDoH, REPLACE cloudflare/cloudflare-ipv6 with 'odoh-cloudflare'
-### For DoH(dnscrypt) and anonymized dns REPLACE cloudflare/cloudflare-ipv6 with 'dnscrypt.ca-1'
-### For DoH(dnscrypt) and anonymized dns with Cloudflare only ADD 'dnscrypt.ca-1' to server_names
-### You can choose other public resolvers that supports anonymizing DNS 
-## and is fastest for you: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+### For DoH(dnscrypt) and anonymized dns, REPLACE cloudflare/cloudflare-ipv6 with 'dnscrypt.ca-1'
+### For DoH(dnscrypt) and anonymized dns with Cloudflare, only ADD 'dnscrypt.ca-1' to server_names
 server_names = ['cloudflare', 'cloudflare-ipv6']
 
 ### Servers ###
-### For more sources and resolvers: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/DNS-server-sources
+### For more sources and resolver lists: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/DNS-server-sources
 [sources]
   [sources.'public-resolvers']
   url = 'https://download.dnscrypt.info/resolvers-list/v2/public-resolvers.md'
@@ -117,10 +119,10 @@ server_names = ['cloudflare', 'cloudflare-ipv6']
   prefix = ''
 
 ### oDoH server and relay is already set here. For more servers and relays 
-## go to: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH
-### For DoH(dnscrypt) server with anonymized DNS replace odoh-cloudflare with 'dnscrypt.ca-1'
+##go to: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH
+### For DoH(dnscrypt) server with anonymized DNS, replace odoh-cloudflare with 'dnscrypt.ca-1'
 ### For DoH(dnscrypt) relays set to ['*'] for random server(could get a slow 1) 
-## or choose fastest for you: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/relays.md
+##or choose a relay server that is fastest for you: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/relays.md
 [anonymized_dns]
 routes = [
     { server_name='odoh-cloudflare', via=['odohrelay-koki-ams', 'odohrelay-crypto-sx']}
@@ -145,6 +147,12 @@ routes = [
 
 [nx_log]
   file = '/var/log/dnscrypt-proxy/nx.log'
+```
+_Save file after editing (control+x then y then enter)_
+
+Create dnscrypt-proxy folder in cache:
+```
+mkdir –p /var/cache/dnscrypt-proxy
 ```
 
 Install and start the proxy as a system service:
