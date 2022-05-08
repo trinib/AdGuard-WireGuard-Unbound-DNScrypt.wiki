@@ -4,7 +4,7 @@
  
 #
 
-**2.**  Open to unbound config file :
+**2.**  Open unbound config file :
        
     sudo nano /etc/unbound/unbound.conf.d/unbound.conf
        
@@ -12,7 +12,7 @@
  
 #
 
-**3.**  Open to stubby config file :
+**3.**  Open stubby config file :
 
     cd /etc/stubby/ && sudo rm stubby.yml && sudo nano stubby.yml
     
@@ -28,17 +28,25 @@
 
 #
 
-**5.**  Open AcrylicConfiguration.ini file (Windows):
+**5.**  Open dnscrypt-proxy.toml :
+       
+    sudo nano /packagefolder/dnscrypt-proxy.toml
+       
+* Set options `ipv6_servers = false` and `block_ipv6 = true`
+
+#
+
+**6.**  Open AcrylicConfiguration.ini file (Windows):
 
     C:\Program Files (x86)\Acrylic DNS Proxy
         
 * Set `SinkholeIPv6Lookups=No`
 #
 
-**6.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
+**7.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
 #
 
-**7.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
+**8.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
 #
 
 ***_Reboot pi_***
