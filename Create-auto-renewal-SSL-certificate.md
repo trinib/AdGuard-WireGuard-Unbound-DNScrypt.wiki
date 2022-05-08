@@ -3,9 +3,9 @@ A free <a href="https://www.google.com/search?q=What+is+purpose+of+SSL+certifica
 
 <p align="center">
 <a href="https://letsencrypt.org/"><b>Let's Encrypt</b></a> or <a href="https://zerossl.com/"><b>ZeroSSL</b></a>
-<h2 align="center"><img src="https://i.imgur.com/LIjs4f3.png" width="200">&nbsp;&nbsp;<img src="https://i.imgur.com/HpKwGQX.png" width= "200" height="55"></h2>
+<h2 align="center"><img src="https://i.imgur.com/LIjs4f3.png" width="200" height="50"><img src="https://i.imgur.com/HpKwGQX.png" width= "200" height="50"></h2>
 
-<h2 align="center"><img src="https://user-images.githubusercontent.com/18756975/165405064-66f353da-5f9f-4d96-9199-659cdedaa6c7.gif" width= "720"</h2>
+<h2 align="center"><img src="https://user-images.githubusercontent.com/18756975/167276464-ee01c0f1-2084-41e5-9ea5-d4d6b39c27ec.gif" width= "700"</h2>
 
 ### [An ACME Shell script](https://github.com/acmesh-official/acme.sh) - A pure Unix shell script implementing ACME client protocol 
 
@@ -27,7 +27,7 @@ acme.sh --upgrade --auto-upgrade 0
 ```
 
 #
-**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-Dynamic-DNS-Hostname-Service))**
+**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname))**
 
 Get Dynu API credentials from your [Dynu account](https://www.dynu.com/en-US/ControlPanel/APICredentials):
 <h2 align="center"><img src="https://i.imgur.com/XdJkNLg.png" width= "700"></h2>
@@ -56,7 +56,7 @@ For letsencrypt.org _[staging](https://letsencrypt.org/docs/staging-environment/
 ```
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server letsencrypt --preferred-chain "(STAGING) Pretend Pear X1"
 ```
-<h1 align="center"><img src="https://i.imgur.com/CL8Wszw.png" width= "65%"></h1>
+<h1 align="center"><img src="https://i.imgur.com/ZkUcfdn.png" width= "65%"></h1>
 
 
 Go to AdGuard Home admin panel encryption settings:
