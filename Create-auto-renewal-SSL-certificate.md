@@ -15,7 +15,7 @@ curl https://get.acme.sh | sh -s email=my@example.com
 ```
 `IMPORANT:`_After the installation, you must close the current terminal and reopen it to make the alias take effect._
 
-**acme.sh is in constant development, so it's strongly recommended to use the latest code**
+### acme.sh is in constant development, so it's strongly recommended to use the latest code
 
 Enable auto upgrade:
 ```
@@ -27,7 +27,7 @@ acme.sh --upgrade --auto-upgrade 0
 ```
 
 #
-**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname))**
+**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname))**
 
 Get Dynu API credentials from your [Dynu account](https://www.dynu.com/en-US/ControlPanel/APICredentials):
 <h2 align="center"><img src="https://i.imgur.com/XdJkNLg.png" width= "700"></h2>
@@ -68,3 +68,27 @@ Go to AdGuard Home admin panel encryption settings:
 - Set certificate file path 
 
 - Set certificate private key file
+
+#
+### FreeDNS
+
+Export credentials:
+```
+export FREEDNS_User="yourusername"
+export FREEDNS_Password="yourpassword"
+```
+Command line:
+```
+acme.sh --issue --dns dns_freedns -d....
+```
+
+### DuckDNS
+
+Export credentials:
+```
+export DuckDNS_Token="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+```
+Command line:
+```
+acme.sh --issue --dns dns_duckdns -d....
+```
