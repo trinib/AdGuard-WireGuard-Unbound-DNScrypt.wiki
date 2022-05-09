@@ -27,7 +27,7 @@ acme.sh --upgrade --auto-upgrade 0
 ```
 
 #
-**Using [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode) for validation from a DNS API access.(Using [Dynu hostname](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname))**
+**Using [DNS api access](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) from [Dynu](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname) to add the txt record to issue and renew a certificate**
 
 Get Dynu API credentials from your [Dynu account](https://www.dynu.com/en-US/ControlPanel/APICredentials):
 <h2 align="center"><img src="https://i.imgur.com/XdJkNLg.png" width= "700"></h2>
@@ -77,7 +77,7 @@ Export credentials:
 export FREEDNS_User="yourusername"
 export FREEDNS_Password="yourpassword"
 ```
-Command line:
+Issue certificate:
 ```
 acme.sh --issue --dns dns_freedns -d....
 ```
@@ -88,7 +88,7 @@ Export credentials:
 ```
 export DuckDNS_Token="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
-Command line:
+Issue certificate:
 ```
 acme.sh --issue --dns dns_duckdns -d....
 ```
