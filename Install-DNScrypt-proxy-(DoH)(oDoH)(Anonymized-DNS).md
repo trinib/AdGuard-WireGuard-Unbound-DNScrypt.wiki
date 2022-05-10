@@ -7,6 +7,10 @@ _(Currently using package for [arm](https://www.google.com/search?q=What+are+ARM
 <details><summary><b>For 32bit OS</b></summary>
 <p>
 
+Switch to [opt](https://www.google.com/search?client=firefox-b-d&q=opt+directory) directory:
+```
+cd /opt
+```
 Download package:
  
 Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
@@ -29,6 +33,10 @@ cd linux-arm && sudo nano dnscrypt-proxy.toml
 <details><summary><b>For 64bit OS</b></summary>
 <p>
 
+Switch to [opt](https://www.google.com/search?client=firefox-b-d&q=opt+directory) directory:
+```
+cd /opt
+```
 Download package:
  
 Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm64-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
@@ -56,6 +64,7 @@ In order to forward queries from a local DNS cache, it should listen on a port d
 ```
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
 ```
+_(can also try ports 5335 and 53000)_
 
 #### Some ways of usage:
 - DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
@@ -70,7 +79,7 @@ Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is
 
 ```py
 ### More info about dnscrypt-proxy configuration settings
-## go to: https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
+##go to: https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
 
 ### List of local addresses and ports to listen to. Can be IPv4 and/or IPv6.
 ### Example with both IPv4 and IPv6:
@@ -169,18 +178,15 @@ Example of oDoH(Oblivious DoH) results:
 
 ![Preview](https://i.imgur.com/J8RIpI9.png)
 
-#### Configure Unbound to forward queries from DNScrypt
-Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and add the following to forward-zones:
-```
-  forward-addr: 127.0.0.1@5353
-  forward-addr: ::1@5353
+#### Configure Unbound and DNScrypt
+
+Forward DNScrypt address in Unbound upstreams. Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):
+```yaml
+# forward-addr: 127.0.0.1@5353
+# forward-addr: ::1@5353
+forward-addr: 127.0.0.1@5353
+forward-addr: ::1@5353
 ```
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
-Although with Stubby not installed, still comment(#) out its forwarding address from unbound.conf:
-```
-# Forward to stubby
-# forward-addr: 127.0.0.1@8053
-# forward-addr: ::1@8053
-```
 #### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
