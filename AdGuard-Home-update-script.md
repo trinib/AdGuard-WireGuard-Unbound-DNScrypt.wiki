@@ -1,18 +1,20 @@
 ### Create AdGuard Home update script
 
-_Currently only works for **stable releases** only, beta and edge will have to be done manually._
+Currently set for **stable releases** only. For `beta` or `edge`, change channel variable in script(close to end of file)
 
-Open a new script file and copy&paste script [[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_adguard.sh)]
+![bets](https://i.imgur.com/NDhvZVq.png)
+
+Open a new script file and copy&paste script [[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_adguard.sh)]:
 ```
 sudo nano agh_update.sh
 ```
-_Save file(control+x then y then enter)_
+_Save file(control+x then y then enter):_
 
-Set permission
+Set permission:
 ```
 sudo chmod +x agh_update.sh
 ```
-Run script
+Run script:
 ```
 sudo ./agh_update.sh
 ```
