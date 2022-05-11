@@ -1,5 +1,6 @@
 ### Create AdGuard Home update script
 
+_Currently only works for **stable releases** only, beta and edge will have to be done manually._
 
 Open a new script file and copy&paste script [[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_adguard.sh)]
 ```
