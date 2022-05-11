@@ -19,7 +19,7 @@ wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt
 ```
 Extract(use `ls` command to see name of package):
 ```
-tar -xf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
+tar -xvf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
 ```
@@ -45,7 +45,7 @@ wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt
 ```
 Extract(use `ls` command to see name of package):
 ```
-tar -xf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
+tar -xvf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
 ```
@@ -68,9 +68,10 @@ _(can also try ports 5335 and 53000)_
 
 #### Some ways of usage:
 - DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
-- DNS-over-HTTPS[DNSencrypt] with anonymized DNS
-- DNS-over-HTTPS[DNSencrypt]&[Cloudflare] and anonymized DNS
-- [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default) 
+- DNS-over-HTTPS[DNSencrypt]+Anonymized DNS
+- DNS-over-HTTPS[DNSencrypt]&[Cloudflare]+Anonymized DNS
+- [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
+- [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with cloaking rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30)
 
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
