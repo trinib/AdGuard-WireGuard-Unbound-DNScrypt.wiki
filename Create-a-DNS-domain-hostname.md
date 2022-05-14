@@ -14,6 +14,9 @@
 `OPTIONAL:`Logs are set to save in Pi's home directory(/home/pi).
 If using other OS, change location.<br>For example: `home/username or /root`
 
+`IMPORTANT:`Scripts are set to point at `/home/pi` in crontab(job schedule). If using other OS, set correct path.
+
+
 #        
 # DYNUDNS 
 
@@ -70,13 +73,13 @@ _It will show to a setup screen, keep pressing enter until installation is done.
 
        sudo systemctl restart ddclient && sudo systemctl start ddclient
  
-Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external ip you had or manually change it to something random in dynu settings before)_
+Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external IP you had or manually change it to something random in dynu settings before)_
  
 ### IPv6
 
 Need to use a `update URL` command script method for IPv6 because DDclient do not update it when it changes(let me know if it does).
  
-9. Need to create a scipt file to update dns service:
+9. Need to create a script file to update dns service:
 
        sudo nano dynu.sh
 
@@ -88,7 +91,7 @@ Need to use a `update URL` command script method for IPv6 because DDclient do no
 
         sudo chmod 700 dynu.sh
 
-12. Run this command to check if dynudns updated and go back to https://www.dynu.com/en-US/ControlPanel/DDNS/ and under `LAST UPDATED`, you will see time updated
+12. Run this command to check if dynudns updated. Go to https://www.dynu.com/en-US/ControlPanel/DDNS/ and under `LAST UPDATED`, you will see time updated.
 
         sudo /home/pi/dynu.sh
 
@@ -96,9 +99,10 @@ Need to use a `update URL` command script method for IPv6 because DDclient do no
 
         crontab -e
 
-14. Add the following to the bottom of the crontab:
- 
-        */5 * * * * sudo /home/pi/dynu.sh >/dev/null 2>&1
+  - Add the following at the bottom of crontab:
+```
+*/5 * * * * sudo /home/pi/dynu.sh >/dev/null 2>&1
+```
       
 DONE !
 #     
@@ -106,7 +110,7 @@ DONE !
 
 1. Create account at https://freedns.afraid.org/
 
-2. Click on “Add a subdomain” on the left and enter any subdomain name and pick any domain, but for destination put `0.0.0.0` so we can see if it updates
+2. Click on “Add a subdomain” on the left and enter any subdomain name and pick any domain, but for destination put `0.0.0.0` to check if your external IP updates.
 
 <p align="center">
  <img src="https://i.imgur.com/YHZC7J8.jpg">
@@ -128,7 +132,7 @@ DONE !
     
        sudo chmod 700 free.sh
 
-6. Run this command to check if freedns updated and go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external ip
+6. Run this command to check if freedns updated. Go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external IP
      
        sudo /home/pi/free.sh
       
@@ -136,15 +140,16 @@ DONE !
 
        crontab -e
         
-    Add the following to the bottom of the crontab: 
-        
-       */5 * * * * sudo /home/pi/free.sh >/dev/null 2>&1
+  - Add the following at the bottom of crontab:
+```
+*/5 * * * * sudo /home/pi/free.sh >/dev/null 2>&1
+```
   
 #        
 
 ### Optional:
 
-- Use DDclient instead to update ip for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
+- Use DDclient instead to update IP for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
 ```       
 daemon=5m
 timeout=10
@@ -199,7 +204,7 @@ DONE !
 
        sudo chmod 700 duck.sh
 
-6. Run this command to check if duckdns updated and go to https://www.duckdns.org/ and under `CHANGED`, you will see time updated
+6. Run this command to check if duckdns updated. Go to https://www.duckdns.org/ and under `CHANGED`, you will see time updated
 
        sudo /home/pi/duck.sh
 
@@ -207,8 +212,8 @@ DONE !
 
         sudo crontab -e
 
-    Add the following to the bottom of the crontab: 
-
-        */5 * * * * sudo /home/pi/duck.sh >/dev/null 2>&1        
-
+  - Add the following at the bottom of crontab:
+```
+*/5 * * * * sudo /home/pi/duck.sh >/dev/null 2>&1
+```
 DONE !
