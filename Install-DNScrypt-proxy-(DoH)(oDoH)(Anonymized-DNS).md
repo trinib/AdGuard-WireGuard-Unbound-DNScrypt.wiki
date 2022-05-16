@@ -13,13 +13,13 @@ cd /opt
 ```
 Download package:
  
-Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
+Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm-x.x.x.tar.gz` and copy link. In terminal type **"sudo wget copiedlink"**. For example:
 ```
-wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm-2.1.1.tar.gz
+sudo wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm-2.1.1.tar.gz
 ```
 Extract(use `ls` command to see name of package):
 ```
-tar -xvf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
+sudo tar -xvf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
 ```
@@ -39,13 +39,13 @@ cd /opt
 ```
 Download package:
  
-Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm64-x.x.x.tar.gz` and copy link. In terminal type **"wget copiedlink"**. For example:
+Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm64-x.x.x.tar.gz` and copy link. In terminal type **"sudo wget copiedlink"**. For example:
 ```
-wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm64-2.1.1.tar.gz
+sudo wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm64-2.1.1.tar.gz
 ```
 Extract(use `ls` command to see name of package):
 ```
-tar -xvf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
+sudo tar -xvf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
 ```
@@ -160,14 +160,14 @@ routes = [
 ```
 _Save file after editing (control+x then y then enter)_
 
-Create dnscrypt-proxy folder in cache:
+Create dnscrypt-proxy folder in cache if not already there:
 ```
-mkdir –p /var/cache/dnscrypt-proxy
+sudo mkdir –p /var/cache/dnscrypt-proxy
 ```
 
 Install and start the proxy as a system service:
 ```
-./dnscrypt-proxy -service install && ./dnscrypt-proxy -service start
+sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
 ```
 
 Check status:
@@ -181,7 +181,7 @@ Example of oDoH(Oblivious DoH) results:
 
 #### Configure Unbound and DNScrypt
 
-Forward DNScrypt address in Unbound upstreams. Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):
+Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):
 ```yaml
 # forward-addr: 127.0.0.1@5353
 # forward-addr: ::1@5353
