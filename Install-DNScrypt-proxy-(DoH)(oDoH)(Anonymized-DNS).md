@@ -165,12 +165,25 @@ Create dnscrypt-proxy folder in cache if not already there:
 sudo mkdir –p /var/cache/dnscrypt-proxy
 ```
 
+Check status:
+```
+sudo ./dnscrypt-proxy
+```
+_If the port you're using shows `already in use`, find what is using it and stop&disable it's service_: 
+```
+##Install
+sudo apt-get install lsof
+
+##Check port
+sudo lsof -i :port_number
+```
+
 Install and start the proxy as a system service:
 ```
 sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
 ```
 
-Check status:
+Check service status:
 ```
 sudo systemctl status dnscrypt-proxy.service
 ```
