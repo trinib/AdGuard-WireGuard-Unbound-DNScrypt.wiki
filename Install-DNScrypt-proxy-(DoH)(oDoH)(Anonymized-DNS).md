@@ -76,7 +76,7 @@ _(can also try ports 5335 and 53000)_
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
 
-Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, edit to suite)_:
+Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, edit to suit)_:
 
 ```py
 ### More info about dnscrypt-proxy configuration settings
@@ -169,15 +169,18 @@ Check status:
 ```
 sudo ./dnscrypt-proxy
 ```
-_If the port you're using shows `already in use`, find what is using it and **stop&disable** it's service_: 
+_If the port you're using shows `already in use`(on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_: 
 ```
-##Install
+## Install
 sudo apt-get install lsof
 
-##Check port
+## Check port
 sudo lsof -i :port_number
 ```
-![i](https://i.imgur.com/pRAE1jA.png)<br>_Search "how to disable **name-of-service**" on google._
+<img src="https://i.imgur.com/bPxcs9I.png" width=800px height=200px>
+
+<br>
+<br>
 
 Install and start the DNSencrypt proxy as a system service:
 ```
