@@ -71,7 +71,7 @@ _(can also try ports 5335 and 53000)_
 - DNS-over-HTTPS[DNSencrypt]+Anonymized DNS
 - DNS-over-HTTPS[DNSencrypt]&[Cloudflare]+Anonymized DNS
 - [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
-- [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with cloaking rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30)
+- [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with cloaking rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
 
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
@@ -169,7 +169,7 @@ Check status:
 ```
 sudo ./dnscrypt-proxy
 ```
-_If the port you're using shows `already in use`, find what is using it and stop&disable it's service_: 
+_If the port you're using shows `already in use`, find what is using it and **stop&disable** it's service_: 
 ```
 ##Install
 sudo apt-get install lsof
@@ -177,8 +177,9 @@ sudo apt-get install lsof
 ##Check port
 sudo lsof -i :port_number
 ```
+![i](https://i.imgur.com/pRAE1jA.png)<br>_Search "how to disable **name-of-service**" on google._
 
-Install and start the proxy as a system service:
+Install and start the DNSencrypt proxy as a system service:
 ```
 sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
 ```
