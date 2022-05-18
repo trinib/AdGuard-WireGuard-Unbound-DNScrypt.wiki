@@ -19,7 +19,7 @@ Permit Internet acces(if have) | yes
   
 #
  
-👊BIG THANKS👊 for this installation script from <a href="https://github.com/Nyr/openvpn-install"><b>Nyr</b></a>. Follow to keep updated.
+👊BIG THANKS👊 for this installation script from <a href="https://github.com/Nyr/openvpn-install"><b>Nyr</b></a>. Follow to keep updated.<br>(<a href="https://www.pivpn.io/"><b>PIVPN</b></a> can also be used)
  
 Install OpenVPN type in terminal:
  
