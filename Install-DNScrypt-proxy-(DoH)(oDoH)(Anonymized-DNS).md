@@ -71,7 +71,7 @@ _(can also try ports 5335 and 53000)_
 - DNS-over-HTTPS[DNSencrypt]+Anonymized DNS
 - DNS-over-HTTPS[DNSencrypt]&[Cloudflare]+Anonymized DNS
 - [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
-- [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with cloaking rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
+- [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with [cloaking](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Cloaking) rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
 
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
@@ -169,7 +169,7 @@ Check status:
 ```
 sudo ./dnscrypt-proxy
 ```
-_If the port you're using shows `already in use`(on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_: 
+`FIX:`_If the port you're using shows `already in use`(for example on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_: 
 ```
 ## Install
 sudo apt-get install lsof
@@ -207,4 +207,8 @@ forward-addr: ::1@5353
 ```
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
+### Load Balancing
+DNScrypt-proxy comes with a [load balancing](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#load-balancing) algorithm. It will send consecutive DNS queries to different DNS servers randomly choosen from a sorted (fastest to slowest) set of a choosen option size.<br>[Discussions#36](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/36)
+
+#
 #### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
