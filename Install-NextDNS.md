@@ -20,7 +20,6 @@ forward-addr: 2a07:a8c1::#xxxxxx.dns2.nextdns.io
 ``` 
 _xxxxxx is NextDNS [account ID](https://my.nextdns.io/login)_
 
-
 ### DNS over HTTPS
 
 [NextDNS CLI Client](https://github.com/nextdns/nextdns)
@@ -33,13 +32,24 @@ select **no** for:
 - Enable caching
 - Automatically setup local host DNS
 
-If port bind issues<br>
-Open nextdns configuration file and replace port `53` to `5335`:
+Open NextdDNS configuration file and replace port `53`(using by Unbound) to `5335`:
 ```
 sudo nano /etc/nextdns.conf
 ```
-`systemctl status nextdns.service`<br>
-`nextdns run`
+
+Add to AdGuard servers:
+```
+127.0.0.1@5335
+::1@5335
+```
+
+Commands:
+
+`nextdns start`
+
+`systemctl status nextdns.service`
+
+With DNScrypt-proxy : [Discussion#37](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/37)
 
 
 ## Test : https://test.nextdns.io/
