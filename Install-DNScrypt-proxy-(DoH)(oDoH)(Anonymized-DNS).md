@@ -182,7 +182,7 @@ sudo lsof -i :port_number
 <br>
 <br>
 
-Install and start the DNSencrypt proxy as a system service:
+Install and start the DNScrypt proxy as a system service:
 ```
 sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
 ```
