@@ -1,7 +1,7 @@
 <p align="center">
  <img src="https://i.imgur.com/F3b8xRW.png" width=340px height=90px><br>The <a href="https://www.knot-resolver.cz/"><b>Knot Resolver</b></a> is a caching DNS resolver scalable from huge resolver farms down to home network routers
 
-Download deb file and install:
+The packages available in distribution repositories of Debian and Ubuntu are **outdated**.<br>Manually download latest package and install:
 ```
 wget https://secure.nic.cz/files/knot-resolver/knot-resolver-release.deb
 dpkg -i knot-resolver-release.deb
@@ -12,6 +12,12 @@ apt install -y knot-resolver
 Download root hints:
 ```
 sudo wget -O root.hints https://www.internic.net/domain/named.root && mv root.hints /etc/knot-resolver/
+```
+
+Root hints needs to update every 6 months using [cron job](https://www.google.com/search?q=How+does+cron+job+work%3F&client=firefox-b-d&sxsrf=ALiCzsbaAmCCZqLJt2cOtQ3UXn7wxrWD3Q%3A1651353477111&ei=hadtYt-vBoavqtsP_fGX4Ak&ved=0ahUKEwifhpuL27z3AhWGl2oFHf34BZwQ4dUDCA0&uact=5&oq=How+does+cron+job+work%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCAAQRxCwAzoHCAAQsAMQQ0oECEEYAEoECEYYAFDTAVjTAWDRBmgBcAF4AIABfYgBfZIBAzAuMZgBAKABAqABAcgBCcABAQ&sclient=gws-wiz):
+```
+1 0 1 */6 * sudo wget -O root.hints https://www.internic.net/domain/named.root
+2 0 1 */6 * mv root.hints /etc/knot-resolver/
 ```
 
 Remove old knot config file and re-create:
@@ -129,4 +135,4 @@ sudo systemctl status kresd@1.service
 ![image](https://user-images.githubusercontent.com/18756975/170865639-f6345dc2-59b5-44f1-9f00-f7976c916b28.png)
 
 
-### 🔥 For more features and tips got to [Discussions#40](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/40)
+### 🔥 For more features and tips go to [Discussions#40](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/40)
