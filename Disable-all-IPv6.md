@@ -12,7 +12,15 @@
  
 #
 
-**3.**  Open stubby config file :
+**3.**  Open knot config file :
+       
+    sudo nano /etc/knot-resolver/kresd.conf
+       
+* Go to line 6 and set `net.ipv6 = true:` to  `net.ipv6 = false`
+ 
+#
+
+**4.**  Open stubby config file :
 
     cd /etc/stubby/ && sudo rm stubby.yml && sudo nano stubby.yml
     
@@ -20,7 +28,7 @@
 
 #
 
-**4.**  Open cloudflared config file:
+**5.**  Open cloudflared config file:
 
     sudo nano /etc/default/cloudflared
         
@@ -28,7 +36,7 @@
 
 #
 
-**5.**  Open dnscrypt-proxy.toml :
+**6.**  Open dnscrypt-proxy.toml :
        
     sudo nano /packagefolder/dnscrypt-proxy.toml
        
@@ -36,17 +44,17 @@
 
 #
 
-**6.**  Open AcrylicConfiguration.ini file (Windows):
+**7.**  Open AcrylicConfiguration.ini file (Windows):
 
     C:\Program Files (x86)\Acrylic DNS Proxy
         
 * Set `SinkholeIPv6Lookups=No`
 #
 
-**7.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
+**8.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
 #
 
-**8.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
+**9.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
 #
 
 ***_Reboot pi_***
