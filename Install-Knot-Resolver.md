@@ -17,7 +17,7 @@ sudo wget -O root.hints https://www.internic.net/domain/named.root && mv root.hi
 Root hints needs to update every 6 months using [cron job](https://www.google.com/search?q=How+does+cron+job+work%3F&client=firefox-b-d&sxsrf=ALiCzsbaAmCCZqLJt2cOtQ3UXn7wxrWD3Q%3A1651353477111&ei=hadtYt-vBoavqtsP_fGX4Ak&ved=0ahUKEwifhpuL27z3AhWGl2oFHf34BZwQ4dUDCA0&uact=5&oq=How+does+cron+job+work%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCAAQRxCwAzoHCAAQsAMQQ0oECEEYAEoECEYYAFDTAVjTAWDRBmgBcAF4AIABfYgBfZIBAzAuMZgBAKABAqABAcgBCcABAQ&sclient=gws-wiz):
 ```
 1 0 1 */6 * sudo wget -O root.hints https://www.internic.net/domain/named.root
-2 0 1 */6 * mv root.hints /etc/knot-resolver/
+2 0 1 */6 * sudo mv root.hints /etc/knot-resolver/
 ```
 
 Remove old knot config file and re-create:
@@ -39,7 +39,6 @@ net.ipv6 = true
 -- Network interface configuration
 -- listen to local connections
 net.listen('127.0.0.1', 53, { kind = 'dns' })
-net.listen('::1', 53, { kind = 'dns' })
 
 
 -- Load useful modules
