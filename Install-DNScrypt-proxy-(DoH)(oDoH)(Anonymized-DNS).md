@@ -62,7 +62,7 @@ If using with **_Unbound_**, run DNScrypt-proxy as a forwarder for a local DNS c
 In order to forward queries from a local DNS cache, it should listen on a port different from the [`default 53`](https://www.google.com/search?q=what+is+port+53&client=firefox-b-d&sxsrf=ALiCzsbN74O_KOObOg1eighSx67R1o7pBA%3A1651921898862&ei=6lN2YrKnNLHMwbkP6dim2Aw&ved=0ahUKEwiyxOnPoM33AhUxZjABHWmsCcsQ4dUDCA0&uact=5&oq=what+is+port+53&gs_lcp=Cgdnd3Mtd2l6EAMyBAgjECcyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQ6BwgAEEcQsAM6BwgjEOoCECc6CggAELEDEIMBEEM6CAgAEIAEELEDOggIABCxAxCDAToLCAAQgAQQsQMQgwE6BwgjELECECc6BwguEIAEEAo6BwgAEIAEEAo6BAgAEEM6CgguEIAEENQCEAo6BQgAELEDOgUIABCRAjoFCC4QgARKBAhBGABKBAhGGABQiAFYsC5goS9oBXABeAGAAagCiAGSEJIBBjEuMTUuMZgBAKABAbABCsgBCMABAQ&sclient=gws-wiz), DNS cache itself needs to listen on 53(using by Unbound) and query DNScrypt-proxy on a different port. <br>For example:
 
 ```
-listen_addresses = ['127.0.0.1:5353']
+listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
 ```
 _(can also try ports 5335 and 53000)_
 
