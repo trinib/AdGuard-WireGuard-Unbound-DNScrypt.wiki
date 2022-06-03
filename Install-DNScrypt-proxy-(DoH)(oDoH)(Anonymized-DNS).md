@@ -169,15 +169,13 @@ Check status:
 ```
 sudo ./dnscrypt-proxy
 ```
-`FIX:`_If the port you're using shows `already in use`(for example on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_: 
-```
-## Install
-sudo apt-get install lsof
+`FIX:`_If the port you're using shows `already in use`(for example on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_:
 
-## Check port
-sudo lsof -i :port_number
+Check port:
 ```
-<img src="https://i.imgur.com/bPxcs9I.png" width=800px height=200px>
+sudo netstat -anp | grep 5353
+```
+<img src="https://i.imgur.com/l4QSVNX.png" width=800px height=200px>
 
 <br>
 <br>
