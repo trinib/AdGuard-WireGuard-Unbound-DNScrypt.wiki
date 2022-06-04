@@ -45,7 +45,7 @@ net.listen('127.0.0.1', 53, { kind = 'dns' })
 modules = {
 	
 	'policy',                -- Block queries to local zones/bad sites
-        'hints',                 -- Allow loading /etc/hosts or custom root hints
+        'hints > iterate'',      -- Allow loading /etc/hosts or custom root hints
         'serve_stale < cache',   -- Allows stale-ness by up to one day, after roughly four seconds trying to contact the servers
         'workarounds < iterate', -- Alters resolver behavior on specific broken sub-domains
         'predict',               -- Prefetch expiring/frequent records
@@ -64,14 +64,12 @@ policy.add(policy.all(
   })
 ))
 
-
+-- cer location
  tls_bundle='/etc/ssl/certs/ca-certificates.crt' 
 
 
- hints.root_file = '/etc/knot-resolver/root.hints'
- hints.root({
- ['i.root-servers.net.'] = { '2001:7fe::53', '192.36.148.17' }
- })
+
+
 
 
 -- Cache size
@@ -102,7 +100,32 @@ predict.config({ window = 20, period = 72})
               interval = 86400  -- seconds
       }
  })
+
+ hints.root_file = '/etc/knot-resolver/root.hints'
+
+-- Add a custom hint
+hints['foo.bar'] = '127.0.0.1'
+
+-- Enable DNSSEC validation
+-- trust_anchors.add_file('/usr/share/dns/root.key', 'readonly = false')
  
+
+-- Forward queries to CloudFlare
+policy.add(policy.all(policy.FORWARD({'1.0.0.3', '1.0.0.3'})))
+
+
+
+-- policy.add(policy.suffix(policy.PASS, {todname('1.168.192.in-addr.arpa')}))
+
+
+-- Answers for reverse queries about the 192.168.1.0/24 subnet
+-- are to be obtained from IP address 127.0.0.1 port 6053
+-- This disables DNSSEC validation!
+policy.add(policy.suffix(
+    policy.STUB('127.0.0.1@6053'),
+    {todname('1.168.192.in-addr.arpa')}))
+
+-- 127.0.0.1 port 6053 for proxy (dnscrypt-proxy or cloudflared)
 
 extraTrees = policy.todnames(
     {'faketldtest.',
@@ -110,6 +133,14 @@ extraTrees = policy.todnames(
      'internal.example.com.',
      '2.0.192.in-addr.arpa.'  -- this applies to reverse DNS tree as well
      })
+
+-- Beware: the rule order is important, as policy.STUB is not a chain action.
+-- Flags: for "dumb" targets disabling EDNS can help (below) as DNSSEC isn't
+-- validated anyway; in some of those cases adding 'NO_0X20' can also help,
+-- though it also lowers defenses against off-path attacks on communication
+-- between the two servers.
+policy.add(policy.suffix(policy.FLAGS({'NO_CACHE', 'NO_EDNS'}), extraTrees))
+policy.add(policy.suffix(policy.STUB({'2001:db8::1'}), extraTrees))
 
 
 log_level('notice')
