@@ -68,8 +68,8 @@ _(can also try ports 5335 and 53000)_
 
 #### Some ways of usage:
 - DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
-- DNS-over-HTTPS[DNSencrypt]+Anonymized DNS
-- DNS-over-HTTPS[DNSencrypt]&[Cloudflare]+Anonymized DNS
+- DNS-over-HTTPS[DNScrypt]+Anonymized DNS
+- DNS-over-HTTPS[DNScrypt]&[Cloudflare]+Anonymized DNS
 - [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
 - [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with [cloaking](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Cloaking) rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
 
