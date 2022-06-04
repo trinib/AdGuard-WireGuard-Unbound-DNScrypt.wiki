@@ -45,7 +45,7 @@ net.listen('127.0.0.1', 53, { kind = 'dns' })
 modules = {
 	
 	'policy',                -- Block queries to local zones/bad sites
-        'hints > iterate'',      -- Allow loading /etc/hosts or custom root hints
+        'hints > iterate',      -- Allow loading /etc/hosts or custom root hints
         'serve_stale < cache',   -- Allows stale-ness by up to one day, after roughly four seconds trying to contact the servers
         'workarounds < iterate', -- Alters resolver behavior on specific broken sub-domains
         'predict',               -- Prefetch expiring/frequent records
@@ -122,10 +122,10 @@ policy.add(policy.all(policy.FORWARD({'1.1.1.1', '1.0.0.1'})))
 -- are to be obtained from IP address 127.0.0.1 port 6053
 -- This disables DNSSEC validation!
 policy.add(policy.suffix(
-    policy.STUB('127.0.0.1@6053'),
+    policy.STUB('127.0.0.1@5353'),
     {todname('1.168.192.in-addr.arpa')}))
 
--- 127.0.0.1 port 6053 for proxy (dnscrypt-proxy or cloudflared)
+-- port 5353(dnscrypt-proxy) or port 5053(cloudflared tunnel)
 
 extraTrees = policy.todnames(
     {'faketldtest.',
