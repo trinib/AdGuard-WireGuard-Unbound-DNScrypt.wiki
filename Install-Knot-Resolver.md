@@ -77,17 +77,13 @@ policy.add(policy.all(
 -- Cache size
 cache.size = 100 * MB
 
--- Get maximum TTL
-cache.max_ttl(518400)
 
 -- Set maximum TTL
 cache.max_ttl(86400)
 
--- Get minimum TTL
-cache.min_ttl(0)
 
 -- Set minimum TTL
-cache.min_ttl(300)
+cache.min_ttl(600)
 
 
 modules = { 'serve_stale > cache' }
