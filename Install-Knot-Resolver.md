@@ -45,7 +45,7 @@ net.listen('127.0.0.1', 53, { kind = 'dns' })
 modules = {
 	
 	'policy',                -- Block queries to local zones/bad sites
-        'hints > iterate',      -- Allow loading /etc/hosts or custom root hints
+        'hints > iterate',       -- Allow loading /etc/hosts or custom root hints
         'serve_stale < cache',   -- Allows stale-ness by up to one day, after roughly four seconds trying to contact the servers
         'workarounds < iterate', -- Alters resolver behavior on specific broken sub-domains
         'predict',               -- Prefetch expiring/frequent records
