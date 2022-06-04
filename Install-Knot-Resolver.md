@@ -111,7 +111,7 @@ hints['foo.bar'] = '127.0.0.1'
  
 
 -- Forward queries to CloudFlare
-policy.add(policy.all(policy.FORWARD({'1.0.0.3', '1.0.0.3'})))
+policy.add(policy.all(policy.FORWARD({'1.1.1.1', '1.0.0.1'})))
 
 
 
