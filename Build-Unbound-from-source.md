@@ -7,14 +7,14 @@ Unbound is a validating, recursive, caching DNS resolver. It is designed to be f
 <br>
 <br>
 
-**1**. Download needed library components:
-```
-sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev
-```
-
-**2**. Create unbound user account:
+**1**. Create unbound user account:
 ```
 sudo useradd -M unbound && sudo usermod -L unbound && sudo usermod -a -G unbound unbound
+```
+
+**2**. Download needed library components:
+```
+sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev
 ```
 
 **3**. Download the tarball of the latest version and untar it:
@@ -297,7 +297,7 @@ sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv ro
 sudo touch /etc/unbound/unbound.logs && sudo chown unbound:unbound /etc/unbound/unbound.logs
 ```
 
-**11**. Delete and re-create unbound config file and copy&paste all the text from this unbound.conf file[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
+**11**. Remove and re-create unbound config file and copy&paste these settings[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
 ```
 sudo rm /etc/unbound/unbound.conf && sudo nano /etc/unbound/unbound.conf
 ```
