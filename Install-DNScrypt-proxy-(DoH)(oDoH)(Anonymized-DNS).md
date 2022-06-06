@@ -64,7 +64,7 @@ In order to forward queries from a local DNS cache, it should listen on a port d
 ```
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
 ```
-_(can also try ports 5335 and 53000)_
+_(can also try ports 5335, 6053, 53000)_
 
 #### Some ways of usage:
 - DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
