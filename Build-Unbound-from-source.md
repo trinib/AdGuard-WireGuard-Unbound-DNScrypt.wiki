@@ -297,7 +297,7 @@ sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv ro
 sudo touch /etc/unbound/unbound.logs && sudo chown unbound:unbound /etc/unbound/unbound.logs
 ```
 
-**11**. Delete and re-create unbound config file and and copy and paste all the text from this unbound.conf file[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
+**11**. Delete and re-create unbound config file and copy&paste all the text from this unbound.conf file[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
 ```
 sudo rm /etc/unbound/unbound.conf && sudo nano /etc/unbound/unbound.conf
 ```
