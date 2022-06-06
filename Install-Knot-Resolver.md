@@ -70,8 +70,6 @@ policy.add(policy.all(
 
 
 
-
-
 -- Cache size
 cache.size = 100 * MB
 
@@ -106,26 +104,27 @@ predict.config({ window = 20, period = 72})
 -- Add a custom hint
 hints['foo.bar'] = '127.0.0.1'
 
--- Enable DNSSEC validation
--- trust_anchors.add_file('/usr/share/dns/root.key', 'readonly = false')
- 
+
 
 -- Forward queries to CloudFlare
 policy.add(policy.all(policy.FORWARD({'1.1.1.1', '1.0.0.1'})))
 
 
-
--- policy.add(policy.suffix(policy.PASS, {todname('1.168.192.in-addr.arpa')}))
-
+-- Enable DNSSEC validation(on by default)
+-- trust_anchors.add_file('/usr/share/dns/root.key', 'readonly = false')
+ 
 
 -- Answers for reverse queries about the 192.168.1.0/24 subnet
--- are to be obtained from IP address 127.0.0.1 port 6053
--- This disables DNSSEC validation!
+-- are to be obtained from IP address 127.0.0.1 port 5353(dnscrypt-proxy) 
+-- or port 5053(cloudflared tunnel)
+-- This disables DNSSEC validation !!!
 policy.add(policy.suffix(
     policy.STUB('127.0.0.1@5353'),
     {todname('1.168.192.in-addr.arpa')}))
 
--- port 5353(dnscrypt-proxy) or port 5053(cloudflared tunnel)
+
+-- policy.add(policy.suffix(policy.PASS, {todname('1.168.192.in-addr.arpa')}))
+
 
 extraTrees = policy.todnames(
     {'faketldtest.',
