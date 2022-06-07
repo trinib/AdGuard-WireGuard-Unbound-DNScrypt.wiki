@@ -25,9 +25,11 @@ Remove old knot config file and re-create:
 sudo rm /etc/knot-resolver/kresd.conf && sudo nano /etc/knot-resolver/kresd.conf
 ```
 
-Copy and paste the following settings:
+Copy and paste the following settings:<br>
+👊BIG THANKS👊 for configurations from [jo20201](https://github.com/jo20201)<br>
 
-👊BIG THANKS👊 for configurations from [jo20201](https://github.com/jo20201)
+For more info go to knot [docs](https://knot-resolver.readthedocs.io/en/stable/index.html). `Tip:` use the site search function to find feature explanations.<br><br>
+`PS:` currently set to reverse queries from DNScrypt. Edit to suite or just add `--` in front line to stop use if do not want a certain feature
 ```py
 -- SPDX-License-Identifier: CC0-1.0
 -- vim:syntax=lua:set ts=4 sw=4:
@@ -116,7 +118,7 @@ policy.add(policy.all(policy.FORWARD({'1.1.1.1', '1.0.0.1'})))
 
 -- Answers for reverse queries about the 192.168.1.0/24 subnet
 -- are to be obtained from IP address 127.0.0.1 port 5353(dnscrypt-proxy) 
--- or port 5053(cloudflared tunnel)
+-- or port 5053(cloudflared-tunnel)
 -- This disables DNSSEC validation !!!
 policy.add(policy.suffix(
     policy.STUB('127.0.0.1@5353'),
