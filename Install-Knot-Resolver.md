@@ -29,7 +29,7 @@ Copy and paste the following settings:<br>
 👊BIG THANKS👊 for configurations from [jo20201](https://github.com/jo20201)<br>
 
 For more info go to knot [docs](https://knot-resolver.readthedocs.io/en/stable/index.html). `Tip:` use the site search function to find feature explanations.<br><br>
-`PS:` currently set to reverse queries from DNScrypt. Edit to suite or just add `--` in front line to stop use if do not want a certain feature
+`PS:` currently set to reverse queries from DNScrypt. Edit to suite or just add `--` in front line to stop use.
 ```py
 -- SPDX-License-Identifier: CC0-1.0
 -- vim:syntax=lua:set ts=4 sw=4:
