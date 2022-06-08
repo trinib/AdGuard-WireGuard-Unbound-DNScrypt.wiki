@@ -57,7 +57,8 @@ make && sudo make install
 sudo rm /usr/local/etc/stubby/stubby.yml && sudo nano /usr/local/etc/stubby/stubby.yml
 ```
 
-**9**. **[OPTIONAL]** Change location of `dnssec_trust_anchors` to unbound anchors([line 57](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/stubby.yml#L57))
+**9**. **[OPTIONAL]** Change location of `dnssec_trust_anchors` to unbound anchors on [line 57](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/stubby.yml#L57)
+
 > Stubby notice:<br>
 > From release 1.2.0, getdns comes with built-in DNSSEC
 > trust anchor management.  External trust anchor management,
@@ -71,7 +72,7 @@ sudo rm /usr/local/etc/stubby/stubby.yml && sudo nano /usr/local/etc/stubby/stub
 >  location fail to validate the root DNSKEY rrset.
 
 If had build unbound from source, set location to `/etc/unbound/root.key`<br>
-Edit in file manually or enter in command line:
+Edit in file manually or add it from command line:
 ```
 awk '{sub(/[/]var/,"") && sub(/lib/,"etc")}1' /usr/local/etc/stubby/stubby.yml > stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/
 ```
