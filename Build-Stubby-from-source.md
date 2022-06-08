@@ -15,7 +15,7 @@ sudo useradd -M stubby && sudo usermod -L stubby && sudo usermod -a -G stubby st
 
 **2**. Download needed packages and library components:
 ```
-sudo apt-get install -y libyaml-dev && sudo apt-get install -y libuv1-dev:armhf && sudo apt-get install -y libuv1-dev && sudo apt install -y check && sudo apt install -y git && sudo apt install -y cmake && sudo apt install -y libidn2-dev && sudo apt-get install -y libsystemd-dev && sudo apt-get install -y libev-dev && sudo apt install -y libssl-dev && sudo apt install -y libunbound-dev
+sudo apt install -y libyaml-dev && sudo apt install -y libuv1-dev:armhf && sudo apt install -y libuv1-dev && sudo apt install -y check && sudo apt install -y git && sudo apt install -y cmake && sudo apt install -y libidn2-dev && sudo apt install -y libsystemd-dev && sudo apt install -y libev-dev && sudo apt install -y libssl-dev && sudo apt install -y libunbound-dev
 ```
 
 **3**. Download latest package version:
