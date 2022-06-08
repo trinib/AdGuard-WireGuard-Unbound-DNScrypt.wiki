@@ -20,7 +20,7 @@ sudo apt install -y libyaml-dev && sudo apt install -y libuv1-dev:armhf && sudo 
 ```
 for Linux amd64
 ```
-sudo apt install -y libyaml-dev && sudo apt install -y libuv1-dev:armhf && sudo apt install -y libuv1-dev && sudo apt install -y check && sudo apt install -y git && sudo apt install -y cmake && sudo apt install -y libidn2-dev && sudo apt install -y libsystemd-dev && sudo apt install -y libev-dev && sudo apt install -y libssl-dev && sudo apt install -y libunbound-dev
+sudo apt install -y libyaml-dev && sudo apt install -y  libuv1-dev:amd64 && sudo apt install -y libuv1-dev && sudo apt install -y check && sudo apt install -y git && sudo apt install -y cmake && sudo apt install -y libidn2-dev && sudo apt install -y libsystemd-dev && sudo apt install -y libev-dev && sudo apt install -y libssl-dev && sudo apt install -y libunbound-dev
 ```
 
 **3**. Download latest package version:
