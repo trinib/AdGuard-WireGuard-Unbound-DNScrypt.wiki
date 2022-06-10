@@ -31,7 +31,7 @@ cd unbound-{version#}
 
 **5**. Configure:
 ```
-./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.d/unbound.conf --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent 
+./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent 
 ```
 <details><summary>List of configurables </summary>
 <p>
@@ -300,12 +300,12 @@ sudo touch /etc/unbound/unbound.logs && sudo chown unbound:unbound /etc/unbound/
 
 **11**. Remove and re-create unbound config file and copy&paste these settings[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
 ```
-sudo rm /etc/unbound/unbound.conf && sudo nano /etc/unbound/unbound.conf
+sudo rm /etc/unbound/unbound.conf.d/unbound.conf && sudo nano /etc/unbound/unbound.conf.d/unbound.conf
 ```
 
 Some `paths` need to be changed in `unbound.conf` from the ones set by the built-in package manager. You can change them manually or all automatically from command line:
 ```
-awk '{sub(/[/]var/,"") && sub(/lib/,"etc") || sub(/[#]auto-trust-anchor-file/,"auto-trust-anchor-file") || sub(/dev/,"etc") && sub(/null/,"unbound/unbound.logs")}1' /etc/unbound/unbound.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.d/
+awk '{sub(/[/]var/,"") && sub(/lib/,"etc") || sub(/[#]auto-trust-anchor-file/,"auto-trust-anchor-file") || sub(/dev/,"etc") && sub(/null/,"unbound/unbound.logs")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 Manually:
 
