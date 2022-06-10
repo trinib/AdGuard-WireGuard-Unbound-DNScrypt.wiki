@@ -203,12 +203,6 @@ Or do it from command line:
 awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 
-If had **build Unbound from source**, configuration file will be in `/etc/unbound/`
-```
-awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/
-```
-
-
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
 ### Load Balancing
