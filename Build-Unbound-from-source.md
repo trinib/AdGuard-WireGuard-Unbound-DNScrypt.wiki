@@ -21,7 +21,7 @@ sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo a
 ```
 wget https://nlnetlabs.nl/downloads/unbound/unbound-latest.tar.gz && tar xzf unbound-latest.tar.gz
 ```
-Or can get latest package from repo: https://github.com/NLnetLabs/unbound/tags
+Or can also get latest package from repo: https://github.com/NLnetLabs/unbound/tags
 
 **4**. Enter package directory:
 ```
@@ -31,7 +31,7 @@ cd unbound-{version#}
 
 **5**. Configure:
 ```
-./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent 
+./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent
 ```
 <details><summary>List of configurables </summary>
 <p>
@@ -298,9 +298,9 @@ sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv ro
 sudo touch /etc/unbound/unbound.logs && sudo chown unbound:unbound /etc/unbound/unbound.logs
 ```
 
-**11**. Remove and re-create unbound config file and copy&paste these settings[[click here](https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/unbound.conf)]:
+**11**. Download unbound configuration file with DNS over TLS settings and replace in unbound folder:
 ```
-sudo rm /etc/unbound/unbound.conf.d/unbound.conf && sudo nano /etc/unbound/unbound.conf.d/unbound.conf
+wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 
 Some `paths` need to be changed in `unbound.conf` from the ones set by the built-in package manager. You can change them manually or all automatically from command line:
