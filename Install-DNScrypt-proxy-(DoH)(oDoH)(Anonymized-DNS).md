@@ -2,7 +2,8 @@
  <img src="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-proxy/master/logo.svg"><br><a href="https://github.com/DNSCrypt/dnscrypt-proxy"><b>DNScrypt</b></a> is a flexible DNS proxy, with support for modern encrypted DNS protocols such as DNSCrypt v2, DNS-over-HTTPS, Anonymized DNSCrypt and Oblivious DoH
 
 ### Download DNSCrypt
-_(Currently using package for [arm](https://www.google.com/search?q=What+are+ARM+processors+used+for%3F&client=firefox-b-d&sxsrf=ALiCzsaxd4GSi9LGkR6vHPYofk95Y6ivFw%3A1651827266261&ei=QuJ0YuPUD8O4qtsP0vqmoA4&ved=0ahUKEwjj_b2LwMr3AhVDnGoFHVK9CeQQ4dUDCA0&uact=5&oq=What+are+ARM+processors+used+for%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCCMQsAMQJzoHCAAQRxCwAzoHCAAQsAMQQzoKCAAQ5AIQsAMYAToVCC4QxwEQ0QMQ1AIQyAMQsAMQQxgCOhIILhDHARDRAxDIAxCwAxBDGAJKBAhBGABKBAhGGAFQlwJYlwJg1AhoAXABeACAAYIBiAGCAZIBAzAuMZgBAKABAqABAcgBE8ABAdoBBggBEAEYCdoBBggCEAEYCA&sclient=gws-wiz) platforms. If using [amd](https://www.google.com/search?q=what+is+amd+processor&client=firefox-b-d&sxsrf=ALiCzsbyn1nKhulclzmSToEgBNDZ2axZmA%3A1651827409751&ei=0eJ0Yp69LcisqtsPuqO62AI&oq=what+amd+processor&gs_lcp=Cgdnd3Mtd2l6EAEYADIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeOgQIABANSgQIQRgASgQIRhgAUABYrRBghRxoAHABeACAAYYBiAH3BJIBAzAuNZgBAKABAcABAQ&sclient=gws-wiz) or a other platform, please download <b>correct</b> package)_
+_(Currently using package for [arm](https://www.google.com/search?q=What+are+ARM+processors+used+for%3F&client=firefox-b-d&sxsrf=ALiCzsaxd4GSi9LGkR6vHPYofk95Y6ivFw%3A1651827266261&ei=QuJ0YuPUD8O4qtsP0vqmoA4&ved=0ahUKEwjj_b2LwMr3AhVDnGoFHVK9CeQQ4dUDCA0&uact=5&oq=What+are+ARM+processors+used+for%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCCMQsAMQJzoHCAAQRxCwAzoHCAAQsAMQQzoKCAAQ5AIQsAMYAToVCC4QxwEQ0QMQ1AIQyAMQsAMQQxgCOhIILhDHARDRAxDIAxCwAxBDGAJKBAhBGABKBAhGGAFQlwJYlwJg1AhoAXABeACAAYIBiAGCAZIBAzAuMZgBAKABAqABAcgBE8ABAdoBBggBEAEYCdoBBggCEAEYCA&sclient=gws-wiz) platforms. If using [amd](https://www.google.com/search?q=what+is+amd+processor&client=firefox-b-d&sxsrf=ALiCzsbyn1nKhulclzmSToEgBNDZ2axZmA%3A1651827409751&ei=0eJ0Yp69LcisqtsPuqO62AI&oq=what+amd+processor&gs_lcp=Cgdnd3Mtd2l6EAEYADIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeMgYIABAHEB4yBggAEAcQHjIGCAAQBxAeOgQIABANSgQIQRgASgQIRhgAUABYrRBghRxoAHABeACAAYYBiAH3BJIBAzAuNZgBAKABAcABAQ&sclient=gws-wiz) or a other platform, please download <b>correct</b> package)_<br>
+(Check: `dpkg --print-architecture`)
 
 <details><summary><b>For 32bit OS</b></summary>
 <p>
@@ -196,17 +197,22 @@ Example of oDoH(Oblivious DoH) results:
 
 #### Configure Unbound and DNScrypt
 
-Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):
-```yaml
-# forward-addr: 127.0.0.1@5353
-# forward-addr: ::1@5353
-forward-addr: 127.0.0.1@5353
-forward-addr: ::1@5353
+Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):<br>
+Or do it from command line:
 ```
+awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
+```
+
+If had **build Unbound from source**, configuration file will be in `/etc/unbound/`
+```
+awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/
+```
+
+
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
 ### Load Balancing
 DNScrypt-proxy comes with a [load balancing](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#load-balancing) algorithm. It will send consecutive DNS queries to different DNS servers randomly choosen from a sorted (fastest to slowest) set of a choosen option size.<br>[Discussions#36](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/36)
 
 #
-#### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
+### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
