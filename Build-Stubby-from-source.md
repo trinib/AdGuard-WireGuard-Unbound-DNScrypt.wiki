@@ -51,6 +51,21 @@ cmake -DBUILD_STUBBY=ON ..
 ```
 make && sudo make install
 ```
+> Stubby notice:<br>
+> From release 1.2.0, getdns comes with built-in DNSSEC
+> trust anchor management.  External trust anchor management,
+> for example with unbound-anchor, is no longer necessary
+> and no longer recommended.<br>
+> Previously installed trust anchors, in the default location 
+> will be preferred and used for DNSSEC validation, however
+> getdns will fallback to trust-anchors obtained via built-in
+> trust anchor management when the anchors from the default
+> location fail to validate the root DNSKEY rrset.
+
+`OPTIONAL:` If you do not want to use unbound trust anchor, disable and use built-in DNSSEC:
+```
+awk '{sub(/dnssec_trust/,"#dnssec_trust")}1' /usr/local/etc/stubby/stubby.yml > stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/
+```
 
 **8**. Download stubby.yaml file and move it to stubby folder:
 ```
