@@ -31,7 +31,7 @@ cd unbound-{version#}
 
 **5**. Configure:
 ```
-./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent
+./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-run-dir=/var/lib/unbound --with-rootkey-file=/var/lib/unbound/root.key --with-pidfile=/etc/unbound/unbound.pid --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent
 ```
 <details><summary>List of configurables </summary>
 <p>
@@ -273,60 +273,52 @@ Report bugs to <unbound-bugs@nlnetlabs.nl or https://github.com/NLnetLabs/unboun
 make && sudo make install
 ```
 
-**7**. Set permission for its directory:
+Create unbound directory:
 ```
-sudo chown unbound:unbound /etc/unbound/
-```
-
-**8**. Download trust anchor root key:
-```
-sudo unbound-anchor && sudo mv root.key /etc/unbound/
+sudo mkdir /var/lib/unbound
 ```
 
-**9**. Download root hints:
+**7**. Download trust anchor root key:
 ```
-sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv root.hints /etc/unbound/
+sudo unbound-anchor && sudo mv root.key /var/lib/unbound/
+```
+
+**8**. Download root hints:
+```
+sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv root.hints /var/lib/unbound/
 ```
 `IMPORTANT:` This needs to update every 6 months using [cron job](https://www.google.com/search?q=How+does+cron+job+work%3F&client=firefox-b-d&sxsrf=ALiCzsbaAmCCZqLJt2cOtQ3UXn7wxrWD3Q%3A1651353477111&ei=hadtYt-vBoavqtsP_fGX4Ak&ved=0ahUKEwifhpuL27z3AhWGl2oFHf34BZwQ4dUDCA0&uact=5&oq=How+does+cron+job+work%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCAAQRxCwAzoHCAAQsAMQQ0oECEEYAEoECEYYAFDTAVjTAWDRBmgBcAF4AIABfYgBfZIBAzAuMZgBAKABAqABAcgBCcABAQ&sclient=gws-wiz).<br>Enter in command line `crontab -e`, it will ask select an editor(choose 1), paste these lines at the bottom of crontab and save _(control+x then y then enter)_:
 ```
 1 0 1 */6 * wget -O root.hints https://www.internic.net/domain/named.root
-2 0 1 */6 * sudo mv root.hints /etc/unbound/
+2 0 1 */6 * sudo mv root.hints /var/lib/unbound/
 ```
 
-**10**. Create log file and set permission:
+**9**. Create log file:
 ```
-sudo touch /etc/unbound/unbound.logs && sudo chown unbound:unbound /etc/unbound/unbound.logs
+sudo touch /var/lib/unbound/unbound.logs
 ```
 
-**11**. Download unbound configuration file with DNS over TLS settings and replace in unbound folder:
+**10**. Download unbound configuration file with DNS over TLS settings and replace in unbound folder:
 ```
 wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 
-Some `paths` need to be changed in `unbound.conf` from the ones set by the built-in package manager. You can change them manually or all automatically from command line:
+**11**. Some `path` need to be changed in `unbound.conf`and from the one set by the built-in package manager. You can change it manually or automatically from command line:
 ```
-awk '{sub(/[/]var/,"") && sub(/lib/,"etc") || sub(/[#]auto-trust-anchor-file/,"auto-trust-anchor-file") || sub(/dev/,"etc") && sub(/null/,"unbound/unbound.logs")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
+awk '{sub(/[#]auto-trust-anchor-file/,"auto-trust-anchor-file") || sub(/dev/,"var") && sub(/null/,"lib/unbound/unbound.logs")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
-Manually:
+ - Manually:
 
-**12**. Change root hints file location([line 30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L30)) to `/etc/unbound/`
-```py
-    # Use this only when you downloaded the list of primary root servers!
-    # Read  the  root  hints from this file. Make sure to
-    # update root.hints evry 5-6 months.
-    root-hints: "/etc/unbound/root.hints"
-```
-
-**13**. Un-comment `auto-trust-anchor-file`([line 43](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L43)) to enable `DNSSEC`
-```py
-    # enable DNSSEC
-    auto-trust-anchor-file: "/etc/unbound/root.key"
-```
-
-**14**. Change log file location([line 148](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L148)) to `/etc/unbound/unbound.logs`
+Change log file location([line 148](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L148)) to `/etc/unbound/unbound.logs`
 ```py
     # Do not print log lines that say why queries return SERVFAIL to clients
-    logfile: /etc/unbound/unbound.logs
+    logfile: /var/lib/unbound/unbound.logs
+```
+
+Un-comment `auto-trust-anchor-file`([line 43](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/049c25ccc70bfb1d90c7f602c2199dbfdf2cdb3a/unbound.conf#L43)) to enable `DNSSEC`
+```py
+    # enable DNSSEC
+    auto-trust-anchor-file: "/var/lib/unbound/root.key"
 ```
 **Save**
 
@@ -367,4 +359,3 @@ Check version and status:
 unbound -V && sudo systemctl status unbound
 ```
 ![image](https://user-images.githubusercontent.com/18756975/172079982-a574c420-c53e-43c2-af40-1b41cf551e45.png)
-
