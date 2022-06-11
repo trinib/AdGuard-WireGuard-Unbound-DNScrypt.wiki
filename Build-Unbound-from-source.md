@@ -358,4 +358,4 @@ Check version and status:
 ```
 unbound -V && sudo systemctl status unbound
 ```
-![image](https://user-images.githubusercontent.com/18756975/172079982-a574c420-c53e-43c2-af40-1b41cf551e45.png)
+![image](https://user-images.githubusercontent.com/18756975/173188958-a319fa57-84c6-4232-a9d1-4b824d88a277.png)
