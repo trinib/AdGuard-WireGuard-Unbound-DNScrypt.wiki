@@ -185,6 +185,8 @@ Install and start the DNScrypt proxy as a system service:
 ```
 sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
 ```
+_**Reboot**_
+
 
 Check service status:
 ```
