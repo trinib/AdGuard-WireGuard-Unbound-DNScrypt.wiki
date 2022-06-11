@@ -273,9 +273,9 @@ Report bugs to <unbound-bugs@nlnetlabs.nl or https://github.com/NLnetLabs/unboun
 make && sudo make install
 ```
 
-Create unbound directory:
+Create unbound directory and set permission:
 ```
-sudo mkdir /var/lib/unbound
+sudo mkdir /var/lib/unbound && sudo chown unbound:unbound /var/lib/unbound/
 ```
 
 **7**. Download trust anchor root key:
