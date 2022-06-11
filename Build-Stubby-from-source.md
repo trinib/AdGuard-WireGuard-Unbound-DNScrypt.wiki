@@ -52,37 +52,12 @@ cmake -DBUILD_STUBBY=ON ..
 make && sudo make install
 ```
 
-**8**. Remove and re-create stubby yml file and copy&paste these settings[[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/stubby.yml)] and save (control+x then y then enter):
+**8**. Remove and re-create stubby yml file and copy&paste these settings[[click here](https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/stubby.yml)] and save _(control+x then y then enter)_:
 ```
 sudo rm /usr/local/etc/stubby/stubby.yml && sudo nano /usr/local/etc/stubby/stubby.yml
 ```
 
-**9**. **[OPTIONAL]** Change location of `dnssec_trust_anchors` to unbound anchors on [line 57](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/stubby.yml#L57)
-
-> Stubby notice:<br>
-> From release 1.2.0, getdns comes with built-in DNSSEC
-> trust anchor management.  External trust anchor management,
-> for example with unbound-anchor, is no longer necessary
-> and no longer recommended.
-
-> Previously installed trust anchors, in the default location 
->  will be preferred and used for DNSSEC validation, however
->  getdns will fallback to trust-anchors obtained via built-in
->  trust anchor management when the anchors from the default
->  location fail to validate the root DNSKEY rrset.
-
-If had build unbound from source, set location to `/etc/unbound/root.key`<br>
-Edit in file manually or add it from command line:
-```
-awk '{sub(/[/]var/,"") && sub(/lib/,"etc")}1' /usr/local/etc/stubby/stubby.yml > stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/
-```
-Or disable and use built-in DNSSEC:
-```
-awk '{sub(/dnssec_trust/,"#dnssec_trust")}1' /usr/local/etc/stubby/stubby.yml > stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/
-```
-_(if you do not set path or disable, it will output a error in logs)_
-
-**10**. Forward Stubby address in Unbound upstreams. Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment Stubby addresses(remove # infront of lines [169](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L169)&[170](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L170))<br>
+**9**. Forward Stubby address in Unbound upstreams. Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment Stubby addresses(remove # infront of lines [169](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L169)&[170](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L170))<br>
 Or do it from command line:
 ```
 awk '{sub(/[#]forward-addr: 127.0.0.1@8053/,"forward-addr: 127.0.0.1@8053") || sub(/[#]forward-addr: ::1@8053/,"forward-addr: ::1@8053")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
