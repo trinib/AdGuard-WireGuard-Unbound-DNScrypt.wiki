@@ -293,9 +293,9 @@ sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv ro
 2 0 1 */6 * sudo mv root.hints /var/lib/unbound/
 ```
 
-**9**. Create log file:
+**9**. Create log file and set permission:
 ```
-sudo touch /var/lib/unbound/unbound.logs
+sudo touch /var/lib/unbound/unbound.logs && sudo chown unbound:unbound /var/lib/unbound/unbound.logs
 ```
 
 **10**. Download unbound configuration file with DNS over TLS settings and replace in unbound folder:
