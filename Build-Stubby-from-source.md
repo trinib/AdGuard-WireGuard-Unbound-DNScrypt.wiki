@@ -54,7 +54,7 @@ make && sudo make install
 
 **8**. Download stubby.yaml file and move it to stubby folder:
 ```
-sudo wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/stubby.yml
+sudo wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/stubby.yml && sudo mv stubby.yml /usr/local/etc/stubby/
 ```
 
 > Stubby notice:<br>
