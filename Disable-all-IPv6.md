@@ -38,7 +38,7 @@
 
 **6.**  Open dnscrypt-proxy.toml :
        
-    sudo nano /packagefolder/dnscrypt-proxy.toml
+    sudo nano /opt/packagefolder/dnscrypt-proxy.toml
        
 * Set options `ipv6_servers = false` and `block_ipv6 = true`
 
