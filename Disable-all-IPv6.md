@@ -22,7 +22,7 @@
 
 **4.**  Open stubby config file :
 
-    cd /etc/stubby/ && sudo rm stubby.yml && sudo nano stubby.yml
+    sudo nano /etc/stubby/stubby.yml
     
 * comment the lines `246` to `249`
 
