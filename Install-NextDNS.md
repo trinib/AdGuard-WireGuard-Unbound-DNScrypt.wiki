@@ -36,7 +36,29 @@ Open NextdDNS configuration file and replace port `53`(using by Unbound) to `533
 ```
 sudo nano /etc/nextdns.conf
 ```
-
+```
+control /var/run/nextdns.sock
+cache-max-age 0s
+detect-captive-portals false
+hardened-privacy false
+auto-activate true
+listen localhost:5335
+listen ip6-localhost:5335
+forwarder mycompany.com.=https://dns.nextdns.io/XXXXX   ## optional
+forwarder mycompany2.com.=https://dns.nextdns.io/XXXXX  ## optional
+cache-size 100MB
+discovery-dns
+timeout 5s
+max-ttl 10s
+mdns all
+use-hosts true
+setup-router false
+config XXXXX  ## your ID account in NEXT-DNS
+log-queries false
+report-client-info true
+bogus-priv true
+max-inflight-requests 256
+```
 Add to AdGuard servers:
 ```
 127.0.0.1@5335
@@ -44,12 +66,19 @@ Add to AdGuard servers:
 ```
 
 Commands:
-
+`nextdns install`
+or
 `nextdns start`
 
 `systemctl status nextdns.service`
 
-With DNScrypt-proxy : [Discussion#37](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/37)
+for see log 
+` nextdns log `
 
+for see cache-key 
+`nextdns cache-keys`
+
+
+With DNScrypt-proxy : [Discussion#37](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/37)
 
 ## Test : https://test.nextdns.io/
