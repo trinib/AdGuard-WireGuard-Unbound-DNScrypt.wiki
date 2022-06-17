@@ -77,7 +77,7 @@ _(can also try ports 5335, 6053, 53000)_
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
 
-Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, edit to suit)_:
+Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, please read info provided in file and edit to suit)_:
 
 ```py
 ### More info about dnscrypt-proxy configuration settings
@@ -89,6 +89,7 @@ Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is
 ## To listen to all IPv4 addresses, use `listen_addresses = ['0.0.0.0:53']`
 ## To listen to all IPv4+IPv6 addresses, use `listen_addresses = ['[::]:53']`
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
+ 
 
 ### Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 connectivity
 ipv6_servers = true
@@ -110,6 +111,8 @@ doh_servers = true
 ### For DoH(dnscrypt) and anonymized dns, REPLACE cloudflare/cloudflare-ipv6 with 'dnscrypt.ca-1'
 ### For DoH(dnscrypt) and anonymized dns with Cloudflare, only ADD 'dnscrypt.ca-1' to server_names
 server_names = ['cloudflare', 'cloudflare-ipv6']
+### Example of Quad9 DNS servers with Quad9_DNScrypt anonymized servers:
+#server_names = ['quad9-doh-ip4-port5053-filter-ecs-pri', 'quad9-doh-ip6-port5053-filter-ecs-pri', 'quad9-dnscrypt-ip4-filter-pri', 'quad9-dnscrypt-ip6-filter-pri']
 
 ### Servers ###
 ### For more sources and resolver lists: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/DNS-server-sources
