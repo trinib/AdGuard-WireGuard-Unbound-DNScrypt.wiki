@@ -64,6 +64,8 @@ Download the cloudflared service file and save it to /lib/systemd/system:
 
     cd /lib/systemd/system && sudo wget https://raw.githubusercontent.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/main/cloudflared.service && cd $h
 
+ - Choose DNS provider[<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/DNS-Providers#cloudflared-tunnel"><b>click here</b></a>]
+
 Enable the systemd service to run on startup, then start the service:
     
     sudo systemctl enable cloudflared && sudo systemctl start cloudflared
