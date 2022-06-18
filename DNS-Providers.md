@@ -1,6 +1,6 @@
 ### Cloudflared Tunnel
 
-Open `sudo nano /etc/default/cloudflared` and uncomment your preferred DNS server.<br>
+Open `sudo nano /etc/default/cloudflared` and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 
@@ -8,7 +8,7 @@ Or do it from command line:
 <details><summary>Quad9</summary>
 
 ```
-sudo sed -i '2s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
+sudo sed -i '2s/'#'/''/g' /etc/default/cloudflared
 ```
 
 </p>
@@ -17,7 +17,7 @@ sudo sed -i '2s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
 <details><summary>OpenDNS</summary>
 
 ```
-sudo sed -i '4s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
+sudo sed -i '4s/'#'/''/g' /etc/default/cloudflared
 ```
 
 </p>
@@ -26,7 +26,7 @@ sudo sed -i '4s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
 <details><summary>Cloudflare</summary>
 
 ```
-sudo sed -i '6s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
+sudo sed -i '6s/'#'/''/g' /etc/default/cloudflared
 ```
 
 </p>
@@ -35,7 +35,7 @@ sudo sed -i '6s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
 <details><summary>Google</summary>
 
 ```
-sudo sed -i '8s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
+sudo sed -i '8s/'#'/''/g' /etc/default/cloudflared
 ```
 
 </p>
@@ -44,17 +44,17 @@ sudo sed -i '8s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
 <details><summary>AdGuard</summary>
 
 ```
-sudo sed -i '10s/'#CLOUDFLARED'/'CLOUDFLARED'/g' /etc/default/cloudflared
+sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 ```
 </p>
  </details>
 
 ### Unbound
 
-Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment your preferred DNS server(remove # in front of lines).<br>
+Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment your preferred DNS server.<br>
 Or do it from command line:
 
-<details><summary>Quad9(Standard)</summary>
+<details><summary>Quad9</summary>
 
 ```
 awk '{sub(/[#]forward-addr: 9.9.9.9/,"forward-addr: 9.9.9.9") || sub(/[#]forward-addr: 149.112.112.112[@]853[#]dns.quad9.net/,"forward-addr: 149.112.112.112@853#dns.quad9.net") || sub(/[#]forward-addr: 2620:fe::10/,"forward-addr: 2620:fe::10") || sub(/[#]forward-addr: 2620:fe::fe:10/,"forward-addr: 2620:fe::fe:10")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
@@ -63,15 +63,6 @@ awk '{sub(/[#]forward-addr: 9.9.9.9/,"forward-addr: 9.9.9.9") || sub(/[#]forward
 </p>
  </details>
 
-
-<details><summary>Quad9(<a href="https://en.wikipedia.org/wiki/EDNS_Client_Subnet"><b>ECS</b></a> support)</summary>
-
-```
-awk '{sub(/[#]forward-addr: 9.9.9.11/,"forward-addr: 9.9.9.11") || sub(/[#]forward-addr: 149.112.112.11[@]853[#]dns11.quad9.net/,"forward-addr: 149.112.112.11@853#dns11.quad9.net") || sub(/[#]forward-addr: 2620:fe::11/,"forward-addr: 2620:fe::11") || sub(/[#]forward-addr: 2620:fe::fe:11/,"forward-addr: 2620:fe::fe:11")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
-```
-
-</p>
- </details>
 
 <details><summary>OpenDNS</summary>
 
@@ -104,6 +95,33 @@ awk '{sub(/[#]forward-addr: 8.8.8.8/,"forward-addr: 8.8.8.8") || sub(/[#]forward
 
 ```
 awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/[#]forward-addr: 94.140.15.15/,"forward-addr: 94.140.15.15") || sub(/[#]forward-addr: 2a10:50c0::ad1:ff/,"forward-addr: 2a10:50c0::ad1:ff") || sub(/[#]forward-addr: 2a10:50c0::ad2:ff/,"forward-addr: 2a10:50c0::ad2:ff")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
+```
+
+</p>
+ </details>
+
+### Stubby
+
+Open `sudo nano nano /etc/stubby/stubby.yml` and uncomment your preferred DNS server(remove # in front of lines).<br>
+Or do it from command line:
+
+<details><summary>Quad9</summary>
+
+```
+sudo sed -i '148,151s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '256,259s/'#'/''/g' /etc/stubby/stubby.yml
+```
+
+</p>
+ </details>
+
+<details><summary>Cloudflare</summary>
+
+```
+sudo sed -i '138,141s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '246,249s/'#'/''/g' /etc/stubby/stubby.yml
+```
+_Need to set idle_timeout to 9000_
+```
+sudo sed -i '36s/'1000'/'9000'/g' /etc/stubby/stubby.yml
 ```
 
 </p>
