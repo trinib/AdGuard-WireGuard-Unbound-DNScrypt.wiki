@@ -29,7 +29,7 @@ Copy and paste the following settings:<br>
 👊BIG THANKS👊 for configurations from [jo20201](https://github.com/jo20201)<br>
 
 For more info go to knot [docs](https://knot-resolver.readthedocs.io/en/stable/index.html). `Tip:` use the site search function to find feature explanations.<br><br>
-`PS:` currently set to reverse queries from DNScrypt. Edit to suite or just add `--` in front line to stop use.
+`NOTE:` currently set to cloudflare DNS servers and reverse queries from DNScrypt. Edit to suite, add/remove `--` in front lines for disabling/enabling.
 ```py
 -- SPDX-License-Identifier: CC0-1.0
 -- vim:syntax=lua:set ts=4 sw=4:
@@ -65,6 +65,17 @@ policy.add(policy.all(
     {'2606:4700:4700::1001', hostname='tls://1dot1dot1dot1.cloudflare-dns.com'; ca_file=tls_bundle}
   })
 ))
+
+-- Forward DNS to Quad9 using TLS
+--policy.add(policy.all(
+--  policy.TLS_FORWARD({
+--    {'9.9.9.9', hostname='tls://dns.quad9.net'; ca_file=tls_bundle},
+--    {'149.112.112.112', hostname='tls://dns.quad9.net'; ca_file=tls_bundle},
+--    {'2620:fe::fe', hostname='tls://dns.quad9.net'; ca_file=tls_bundle},
+--    {'2620:fe::fe:9', hostname='tls://dns.quad9.net'; ca_file=tls_bundle}
+--  })
+--))
+
 
 -- cer location
  tls_bundle='/etc/ssl/certs/ca-certificates.crt' 
