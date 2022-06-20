@@ -1,4 +1,4 @@
-Currently set for **stable releases** only. For `beta` or `edge`, change channel variable in script(close to end of file.<br>
+Currently set for **stable releases** only. For `beta` or `edge`, change channel variable in script(close to end of file).<br>
 Or change it from command line when script is [downloaded](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/AdGuard-Home-update-script#or-download-script-and-run-manually):
 ```
 sed -i '498s/'release'/'beta'/g' update_adguard.sh
@@ -33,7 +33,7 @@ Example:
 ```
 0 3 * * WED sudo ./update_adguard.sh
 ```
-or
+or (for stable only)
 ```
 0 3 * * WED curl -s -L https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/assets/scripts/update_adguard.sh | sh
 ```
