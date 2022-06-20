@@ -1,8 +1,17 @@
+<p align="center">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/DNS_logo.png" width=200>
+
+<h3 align="center">
+DNS provider list : <a href="https://adguard-dns.io/kb/general/dns-providers/"><b>adguard-dns.io/kb/general/dns-providers</b></a>
+</h4>
+
 ### Cloudflared Tunnel
+
+![image](https://user-images.githubusercontent.com/18756975/174670489-e23c7459-282f-43d0-af2c-d1cf78ffa0ec.png)
+
 
 Open `sudo nano /etc/default/cloudflared` and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
-
 
 
 <details><summary>Quad9</summary>
@@ -51,7 +60,9 @@ sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 
 ### Unbound
 
-Open `nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment your preferred DNS server.<br>
+![image](https://user-images.githubusercontent.com/18756975/174670663-0a29d8ce-5d48-4320-a04b-46362e63b0f9.png)
+
+Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment your preferred DNS server.<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
@@ -102,7 +113,10 @@ awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/
 
 ### Stubby
 
-Open `sudo nano nano /etc/stubby/stubby.yml` and uncomment your preferred DNS server(remove # in front of lines).<br>
+![image](https://user-images.githubusercontent.com/18756975/174671254-836ba72e-e0c2-4da8-828e-213224454291.png)
+
+
+Open `sudo nano /etc/stubby/stubby.yml` and uncomment your preferred DNS server.<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
@@ -127,6 +141,4 @@ sudo sed -i '36s/'1000'/'9000'/g' /etc/stubby/stubby.yml
 </p>
  </details>
 
-#
-Other DNS providers : https://adguard-dns.io/kb/general/dns-providers/
 
