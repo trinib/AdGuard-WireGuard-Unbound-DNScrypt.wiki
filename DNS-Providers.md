@@ -9,8 +9,7 @@ DNS provider list : <a href="https://adguard-dns.io/kb/general/dns-providers/"><
 
 ![image](https://user-images.githubusercontent.com/18756975/174670489-e23c7459-282f-43d0-af2c-d1cf78ffa0ec.png)
 
-
-Open `sudo nano /etc/default/cloudflared` and uncomment your preferred DNS server(remove # in front of lines).<br>
+Open `sudo nano /etc/default/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/cloudflared"><b>`cloudflared`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 
@@ -62,7 +61,7 @@ sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 
 ![image](https://user-images.githubusercontent.com/18756975/174670663-0a29d8ce-5d48-4320-a04b-46362e63b0f9.png)
 
-Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment your preferred DNS server.<br>
+Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf"><b>`unbound.conf`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
@@ -116,7 +115,7 @@ awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/
 ![image](https://user-images.githubusercontent.com/18756975/174671254-836ba72e-e0c2-4da8-828e-213224454291.png)
 
 
-Open `sudo nano /etc/stubby/stubby.yml` and uncomment your preferred DNS server.<br>
+Open `sudo nano /etc/stubby/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/stubby.yml"><b>`stubby.yml`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
@@ -136,6 +135,24 @@ sudo sed -i '138,141s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '246,249s/
 _Need to set idle_timeout to 9000_
 ```
 sudo sed -i '36s/'1000'/'9000'/g' /etc/stubby/stubby.yml
+```
+
+</p>
+ </details>
+
+<details><summary>Google</summary>
+
+```
+sudo sed -i '157,160s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '275,278s/'#'/''/g' /etc/stubby/stubby.yml
+```
+
+</p>
+ </details>
+
+<details><summary>Adguard</summary>
+
+```
+sudo sed -i '162,165s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '280,283s/'#'/''/g' /etc/stubby/stubby.yml
 ```
 
 </p>
