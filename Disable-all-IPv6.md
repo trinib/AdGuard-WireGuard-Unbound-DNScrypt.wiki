@@ -24,19 +24,11 @@
 
     sudo nano /etc/stubby/stubby.yml
     
-* comment the lines `246` to `249`
+* comment line `43`
 
 #
 
-**5.**  Open cloudflared config file:
-
-    sudo nano /etc/default/cloudflared
-        
-* Delete `--upstream https://2606:4700:4700::1111/dns-query --upstream https://2606:4700:4700::1001/dns-query`
-
-#
-
-**6.**  Open dnscrypt-proxy.toml :
+**5.**  Open dnscrypt-proxy.toml :
        
     sudo nano /opt/packagefolder/dnscrypt-proxy.toml
        
@@ -44,17 +36,17 @@
 
 #
 
-**7.**  Open AcrylicConfiguration.ini file (Windows):
+**6.**  Open AcrylicConfiguration.ini file (Windows):
 
     C:\Program Files (x86)\Acrylic DNS Proxy
         
 * Set `SinkholeIPv6Lookups=No`
 #
 
-**8.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
+**7.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
 #
 
-**9.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
+**8.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
 #
 
 ***_Reboot pi_***
