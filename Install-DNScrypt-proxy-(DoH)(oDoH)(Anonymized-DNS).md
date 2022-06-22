@@ -179,9 +179,9 @@ Check port:
 ```
 sudo netstat -anp | grep 5353
 ```
-<img src="https://i.imgur.com/l4QSVNX.png" width=800px height=200px>
+<img src="https://i.imgur.com/l4QSVNX.png" width=800px height=200px><br>
+_`sudo systemctl stop avahi-daemon && sudo systemctl disable avahi-daemon`_
 
-<br>
 <br>
 
 Install and start the DNScrypt proxy as a system service:
@@ -196,13 +196,13 @@ Check service status:
 sudo systemctl status dnscrypt-proxy.service
 ```
 
-Example of oDoH(Oblivious DoH) results:
+Example for **oDoH(Oblivious DoH)**:
 
 ![Preview](https://i.imgur.com/J8RIpI9.png)
 
 #### Configure Unbound and DNScrypt
 
-Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/unbound.conf` and uncomment DNScrypt address(remove # infront of line):<br>
+Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf"><b>`unbound.conf`</b></a> and uncomment DNScrypt address(remove # infront of line):<br>
 Or do it from command line:
 ```
 awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
