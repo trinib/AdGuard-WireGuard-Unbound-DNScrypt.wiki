@@ -338,7 +338,7 @@ Before=nss-lookup.target
 Wants=nss-lookup.target
 
 [Service]
-Type=simple
+Type=notify
 Restart=on-failure
 PIDFile=/etc/unbound/unbound.pid
 ExecStart=/usr/sbin/unbound -d -p $DAEMON_OPTS
