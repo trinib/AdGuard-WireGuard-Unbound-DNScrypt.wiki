@@ -24,13 +24,28 @@ _xxxxxx is NextDNS [account ID](https://my.nextdns.io/login)_
 
 [NextDNS CLI Client](https://github.com/nextdns/nextdns)
 
+### Using Installer
 ```
 sh -c "$(curl -sL https://nextdns.io/install)"
 ```
+_If installer fails, manually install it_
+
 select **no** for:
 - Setup as a router
 - Enable caching
 - Automatically setup local host DNS
+
+
+### Manual Install
+
+Install the binary:
+```
+sudo wget -qO /usr/share/keyrings/nextdns.gpg https://repo.nextdns.io/nextdns.gpg
+echo "deb [signed-by=/usr/share/keyrings/nextdns.gpg] https://repo.nextdns.io/deb stable main" | sudo tee /etc/apt/sources.list.d/nextdns.list
+sudo apt install apt-transport-https # only necessary on Debian
+sudo apt update
+sudo apt install nextdns
+```
 
 Open NextdDNS configuration file and replace port `53`(using by Unbound) to `5335`:
 ```
@@ -62,23 +77,19 @@ max-inflight-requests 256
 Add to AdGuard servers:
 ```
 127.0.0.1@5335
-::1@5335
 ```
 
 Commands:
-`nextdns install`
-or
-`nextdns start`
+ - `nextdns install` or `nextdns start`
 
-`systemctl status nextdns.service`
+ - `systemctl status nextdns.service`
 
-for see log 
-` nextdns log `
-
-for see cache-key 
-`nextdns cache-keys`
+ - ` nextdns log `
+  
+ -  `nextdns cache-keys`
+ 
 
 
-With DNScrypt-proxy : [Discussion#37](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/37)
+### With DNScrypt-proxy : [Discussion#37](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/37)
 
 ## Test : https://test.nextdns.io/
