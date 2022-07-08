@@ -359,3 +359,7 @@ Check version and status:
 unbound -V && sudo systemctl status unbound
 ```
 ![image](https://user-images.githubusercontent.com/18756975/173188958-a319fa57-84c6-4232-a9d1-4b824d88a277.png)
+
+### Optional
+
+Configure locally on the hosting machine : https://unbound.docs.nlnetlabs.nl/en/latest/use-cases/local-stub.html#configuring-the-local-stub-resolver
