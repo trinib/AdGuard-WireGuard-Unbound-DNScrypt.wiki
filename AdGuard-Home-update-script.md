@@ -1,5 +1,5 @@
 Currently set for **stable releases** only. For `beta` or `edge`, change channel variable in script(close to end of file).<br>
-Or change it from command line when script is [downloaded](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/AdGuard-Home-update-script#or-download-script-and-run-manually):
+Or change it from command line when script is [downloaded](https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/wiki/AdGuard-Home-update-script/_edit#or-download-script-and-run-manually):
 ```
 sed -i '498s/'release'/'beta'/g' update_adguard.sh
 ```
