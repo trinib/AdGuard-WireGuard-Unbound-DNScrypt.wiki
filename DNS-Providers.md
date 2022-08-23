@@ -61,7 +61,7 @@ sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 
 ![image](https://user-images.githubusercontent.com/18756975/174670663-0a29d8ce-5d48-4320-a04b-46362e63b0f9.png)
 
-Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf"><b>`unbound.conf`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
+Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/blob/9b8e0759505e121b3a960a9e97d4a3997b9ef0be/unbound.conf#L171"><b>`unbound.conf`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
@@ -115,7 +115,7 @@ awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/
 ![image](https://user-images.githubusercontent.com/18756975/174671254-836ba72e-e0c2-4da8-828e-213224454291.png)
 
 
-Open `sudo nano /etc/stubby/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/stubby.yml"><b>`stubby.yml`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
+Open `sudo nano /etc/stubby/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/blob/9b8e0759505e121b3a960a9e97d4a3997b9ef0be/stubby.yml#L133"><b>`stubby.yml`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
 Or do it from command line:
 
 <details><summary>Quad9</summary>
