@@ -77,7 +77,7 @@ Reboot router and check in dynu control panel to see if IPv4 updated. _(keep not
  
 ### IPv6
 
-Need to use a `update URL` command script method for IPv6 because DDclient do not update it when it changes(let me know if it does).
+Need to use a `update URL` command script method for IPv6 because DDclient can only update one record (A or AAA) at a time according to <a href="https://github.com/ddclient/ddclient/blob/master/docs/ipv6-design-doc.md#design-doc-ipv6-support"><b>docs</b></a>.
  
 9. Need to create a script file to update dns service:
 
@@ -132,7 +132,7 @@ DONE !
     
        sudo chmod 700 free.sh
 
-6. Run this command to check if freedns updated. Go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external IP
+6. Run this command to check if freedns updated. Go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external IP(both records are updated A and AAA).
      
        sudo /home/pi/free.sh
       
