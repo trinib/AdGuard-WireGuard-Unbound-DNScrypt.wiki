@@ -180,7 +180,7 @@ Check port:
 sudo netstat -anp | grep 5353
 ```
 <img src="https://i.imgur.com/l4QSVNX.png" width=800px height=200px><br>
-_`sudo systemctl stop avahi-daemon && sudo systemctl disable avahi-daemon`_
+~_`sudo systemctl stop avahi-daemon && sudo systemctl disable avahi-daemon`_~ or _`sudo apt-get remove avahi-daemon`_
 
 <br>
 
