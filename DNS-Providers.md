@@ -5,6 +5,8 @@
 DNS provider list : <a href="https://adguard-dns.io/kb/general/dns-providers/"><b>adguard-dns.io/kb/general/dns-providers</b></a>
 </h4>
 
+#
+
 ### Cloudflared Tunnel
 
 ![image](https://user-images.githubusercontent.com/18756975/174670489-e23c7459-282f-43d0-af2c-d1cf78ffa0ec.png)
@@ -56,6 +58,8 @@ sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 ```
 </p>
  </details>
+
+-----
 
 ### Unbound
 
@@ -109,6 +113,8 @@ awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/
 
 </p>
  </details>
+
+-----
 
 ### Stubby
 
