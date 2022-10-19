@@ -1,0 +1,25 @@
+Install the <a href="https://en.wikipedia.org/wiki/Resolvconf"><b>resolvconf</b></a> package:
+```
+sudo apt install resolvconf
+```
+
+Enable and start the resolvconf service:
+```
+sudo systemctl enable resolvconf.service && sudo systemctl start resolvconf.service
+```
+
+Open resolv.conf using head file and enter your nameservers:
+```
+sudo nano /etc/resolvconf/resolv.conf.d/head
+```
+![image](https://user-images.githubusercontent.com/18756975/196752880-68cf2720-d868-42a1-94b6-e3b1a2eb1e28.png)
+
+Update resolv.conf nameservers:
+```
+sudo resolvconf -u
+```
+
+Open resolv.conf to confirm our nameservers have been written:
+```
+sudo nano /etc/resolv.conf
+```
