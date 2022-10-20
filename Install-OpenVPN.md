@@ -5,7 +5,7 @@
 - <a href="https://www.vpnranks.com/blog/wireguard-vs-openvpn/"><b>OpenVPN vs WireguardVPN</b></a>
  
 #
-**Before installing OpenVPN**, if you do not have a static ip you need to get a free `Dynamic DNS Subdomain` or else your external IP address most likely changes dynamically from your ISP ever so often and for that reason you'll need to set up a dynamic DNS service[**<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname"><b>click here</b></a>**]. Or else skip the step.
+**Before installing OpenVPN**, if you do not have a static ip you need to get a free `Dynamic DNS Subdomain` or else your external IP address most likely changes dynamically from your ISP ever so often and for that reason you'll need to set up a dynamic DNS service[**<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/Create-a-DNS-domain-hostname"><b>click here</b></a>**]. Or else skip this.
 
 
 You also need to set up port fowarding on your router to access OpenVPN network anywhere like a coffee shop hotspot and even from mobile data tethering.
@@ -58,7 +58,7 @@ OpenVPN (App Store): https://apps.apple.com/us/app/openvpn-connect/id590379981
  
 ## Configure OpenVPN With `Adguard/Unbound/Cloudflare`
 
-_Remember this is for when you are connected to OpenVPN on an outside network or at home 24/7 cause you already have AdGuard/Unbound/Cloudflare set up and running on your devices manually_. (no issue having both set up)
+`NOTE:`I think it might not make much of a difference to use DoT/DoH/oDoH with WireGuard security protocols. Though from my experience and in forums, it does not seem to cause any issues using them together. Mainly this is to achieve adblocking with a VPN on public networks.
  
 Open the client.ovpn config file with a text editor like <a href="https://notepad-plus-plus.org/downloads/"><b>notepad++</b></a> and add `dhcp-option DNS pi's_ip` under the line "verb 3"
  
