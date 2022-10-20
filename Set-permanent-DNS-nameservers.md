@@ -19,7 +19,10 @@ Update resolv.conf nameservers:
 sudo resolvconf -u
 ```
 
-Open resolv.conf to confirm our nameservers have been written:
+Open resolv.conf to confirm new nameservers have been written:
 ```
 sudo nano /etc/resolv.conf
 ```
+![image](https://user-images.githubusercontent.com/18756975/196957174-e5a11891-9af2-4639-b0fa-dc42d45748f5.png)
+
+_Can reboot to confirm it remains_
