@@ -24,3 +24,10 @@ Check status
 systemctl status log2ram
 ```
 ![p](https://i.imgur.com/ZPR9JhP.png)
+
+`Warning:`for now current version of log2ram outputs error `ERROR: RAM disk for "/var/hdd.log/" too small. Can't sync` on Raspberry Pi OS.<br>
+To fix, open:
+```
+sudo nano /etc/log2ram.conf 
+```
+and change `SIZE=40M` to 80 or higher
