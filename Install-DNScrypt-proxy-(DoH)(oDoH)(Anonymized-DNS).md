@@ -173,7 +173,7 @@ Check status:
 ```
 sudo ./dnscrypt-proxy
 ```
-`FIX:`_If the port you're using shows `already in use`(for example on Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable** it's service_:
+`FIX:`_If the port you're using shows `already in use`(for example on the current Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable or uninstall** it's service_:
 
 Check port:
 ```
@@ -208,10 +208,19 @@ Or do it from command line:
 awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 
+Restart Unbound
+```
+sudo systemctl restart unbound
+```
+
 `IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
-### Load Balancing
+#
+
+### Optional
+#### Load Balancing
 DNScrypt-proxy comes with a [load balancing](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#load-balancing) algorithm. It will send consecutive DNS queries to different DNS servers randomly choosen from a sorted (fastest to slowest) set of a choosen option size.<br>[Discussions#36](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/36)
 
 #
-### Auto-update DNScrypt proxy package: https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates
+### Auto-update DNScrypt proxy package<a href="https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates"><b>🔗click here🔗</b></a>.
+
