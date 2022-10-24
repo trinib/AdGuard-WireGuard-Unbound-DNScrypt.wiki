@@ -14,7 +14,7 @@ sudo useradd -M unbound && sudo usermod -L unbound && sudo usermod -a -G unbound
 
 **2**. Download needed library components:
 ```
-sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev -y && libsystemd-dev -y
+sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev && sudo apt install -y libsystemd-dev
 ```
 
 **3**. Download the tarball of the latest version and untar it:
