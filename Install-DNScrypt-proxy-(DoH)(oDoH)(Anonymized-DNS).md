@@ -188,7 +188,7 @@ sudo lsof -i :53
 
 Install and start the DNScrypt proxy as a system service:
 ```
-sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start
+sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start && cd
 ```
 _**Reboot if necessary**_
 
