@@ -302,6 +302,7 @@ sudo touch /var/lib/unbound/unbound.logs && sudo chown unbound:unbound /var/lib/
 ```
 wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
+ - Choose DNS provider<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/DNS-Providers#unbound"><b>🔗click here🔗</b></a>
 
 **11**. Some `path` need to be changed in `unbound.conf`and from the one set by the built-in package manager. You can change it manually or automatically from command line:
 ```
