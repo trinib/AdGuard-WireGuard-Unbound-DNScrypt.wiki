@@ -74,7 +74,6 @@ _(can also try ports 5335, 6053, 53000)_
 - [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
 - [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with [cloaking](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Cloaking) rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
 
-
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
 
 Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, please read info provided in file and edit to suit)_:
@@ -90,7 +89,6 @@ Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is
 ## To listen to all IPv4+IPv6 addresses, use `listen_addresses = ['[::]:53']`
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
  
-
 ### Use servers reachable over IPv6 -- Do not enable if you don't have IPv6 connectivity
 ipv6_servers = true
 block_ipv6 = false
@@ -105,6 +103,7 @@ doh_servers = true
 
 ### You can choose other servers from public resolver list that is fastest for you
 ##go to: https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+#or for easier readable & searchable server database: https://theummahentrepreneur.notion.site/DNScrypt-DOH-servers-75553dc433194fd1a4e641f4918611ab
 ##(not all servers support anonymized DNS feature). Using dnscrypt.ca-1 as example that supports it
 
 ### For oDoH, REPLACE cloudflare/cloudflare-ipv6 with 'odoh-cloudflare'
