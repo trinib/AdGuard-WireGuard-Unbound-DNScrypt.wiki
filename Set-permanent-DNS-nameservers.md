@@ -1,6 +1,6 @@
-Regain temporary internet access for package installation, open `sudo nano /etc/resolv.conf` and add a DNS server for example `nameserver 8.8.8.8`
+_To regain temporary internet access for package installation, open `sudo nano /etc/resolv.conf` and add a DNS server for example `nameserver 8.8.8.8`_
 
-Install the <a href="https://en.wikipedia.org/wiki/Resolvconf"><b>resolvconf</b></a> package:
+Install the <a href="https://www.freebsd.org/cgi/man.cgi?query=resolvconf&sektion=8"><b>resolvconf</b></a> package:
 ```
 sudo apt install resolvconf
 ```
