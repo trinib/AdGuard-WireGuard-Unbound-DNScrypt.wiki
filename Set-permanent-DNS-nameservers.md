@@ -1,3 +1,5 @@
+Regain temporary internet access for package installation, open `sudo nano /etc/resolv.conf` and add a DNS server for example `nameserver 8.8.8.8`
+
 Install the <a href="https://en.wikipedia.org/wiki/Resolvconf"><b>resolvconf</b></a> package:
 ```
 sudo apt install resolvconf
@@ -12,6 +14,7 @@ Open resolv.conf using head file and enter your nameservers:
 ```
 sudo nano /etc/resolvconf/resolv.conf.d/head
 ```
+_192.168.100.1 is my ISP default DNS/gateway address_<br>
 ![image](https://user-images.githubusercontent.com/18756975/196752880-68cf2720-d868-42a1-94b6-e3b1a2eb1e28.png)
 
 Update resolv.conf nameservers:
