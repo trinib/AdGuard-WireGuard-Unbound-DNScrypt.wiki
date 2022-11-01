@@ -11,10 +11,10 @@
 - Under `System Variables`, select Path, and then click Edit.
 - At the end of the path in the Edit System Variable window, add `C:\Program Files\ISC BIND 9\bin`, and then click OK.
 - In the Edit Variables window, click OK. In the System properties window, click OK.
-- Open new terminal window and run `dig -v` to check version and confirm it installed.
+- Open new terminal window and run `dig -v` to check version and confirm its installed.
 #
 ## Option 2
-### Use Windows Subsystem for Linux(WSL) to install latest and upcoming versions of dig
+### Use Windows Subsystem for Linux(WSL) to get the latest versions of dig from [dnsutils package](https://packages.debian.org/buster/dnsutils) or [build BIND9](https://github.com/isc-projects/bind9/blob/main/doc/arm/build.inc.rst)
 
 _Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds._
 
@@ -71,12 +71,19 @@ Specify port number
 dig @8.8.8.8 -p 53 google.com
 ```
 
-Use IPv6<br>
+Using IPv4 & IPv6<br>
 By default dig queries are running over the IPv4 network, we can specify to use the IPv4 with the “-4” option, or alternatively to use the IPv6 with the “-6” option.
 ```
-dig -4 @0.0.0.0 google.com
+dig -4 @8.8.8.8 google.com  
 ```
 ```
-dig -6 @fe80::1 google.com
+dig -6 @2001:4860:4860::8888 google.com
+```
+Localhost
+```
+dig @127.0.0.1 google.com  
+```
+```
+dig @fe80::1 google.com
 ```
 
