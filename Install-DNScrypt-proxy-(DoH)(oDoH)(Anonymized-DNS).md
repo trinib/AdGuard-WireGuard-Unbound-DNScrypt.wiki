@@ -68,10 +68,10 @@ listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
 _(can also try ports 5335, 6053, 53000)_
 
 #### Some ways of usage:
-- DNS-over-HTTPS[Cloudflare] (connections cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
-- DNS-over-HTTPS[DNScrypt]+Anonymized DNS
-- DNS-over-HTTPS[DNScrypt]&[Cloudflare]+Anonymized DNS
-- [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[Cloudflare] (anonymized by default)
+- DNS-over-HTTPS[CloudflareServer] (connections to this specific server cannot be [anonymized](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS))
+- DNS-over-HTTPS[DNScryptServer]+Anonymized DNS Server _(dnscrypt's servers supports Anonymized feature but not all do)_
+- DNS-over-HTTPS[DNScrypt&Cloudflare]+Anonymized DNS _(using more than 1 server)_
+- [Oblivious DNS-over-HTTPS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Oblivious-DoH))[oDoH-CloudflareServer] _(anonymized by default)_
 - [Oblivious DNS-over-HTTPS][Parental-control] - Servers filtering some websites not suitable for children. Use in coordination with [cloaking](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Cloaking) rules in order to also sanitize search results : [Discussions#30](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/30#discussioncomment-2743891)
 
 This example is using 1 to 2 servers and relays, you can add more and extra features. <br> For more info: [DNScrypt wiki](https://github.com/DNSCrypt/dnscrypt-proxy/wiki)
@@ -201,8 +201,12 @@ Example for **oDoH(Oblivious DoH)**:
 
 ![Preview](https://i.imgur.com/J8RIpI9.png)
 
-#### Configure Unbound and DNScrypt
+### Configure Unbound and DNScrypt
 
+If not done already, download unbound [configuration](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf) file with DNS over TLS settings and move it to unbound folder.
+```
+sudo wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
+```
 Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf"><b>`unbound.conf`</b></a> and uncomment DNScrypt address(remove # infront of line):<br>
 Or do it from command line:
 ```
@@ -215,7 +219,7 @@ sudo systemctl restart unbound
 ```
 DONE !
 
-`IMPORTANT:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
+`WARNING:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
 #
 
