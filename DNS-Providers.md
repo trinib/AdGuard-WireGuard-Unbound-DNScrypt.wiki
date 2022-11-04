@@ -136,7 +136,7 @@ sudo sed -i '148,151s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '256,259s/
 <details><summary>Cloudflare</summary>
 
 ```
-sudo sed -i '138,141s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '246,249s/'#'/''/g' /etc/stubby/stubby.yml
+sudo sed -i '138,141s/'#'/''/g' /etc/stubby/stubby.yml && sudo sed -i '256,259s/'#'/''/g' /etc/stubby/stubby.yml
 ```
 _Need to set idle_timeout to 9000_
 ```
