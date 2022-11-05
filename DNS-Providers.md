@@ -12,9 +12,9 @@ DNS provider list : <a href="https://adguard-dns.io/kb/general/dns-providers/"><
 ![image](https://user-images.githubusercontent.com/18756975/174670489-e23c7459-282f-43d0-af2c-d1cf78ffa0ec.png)
 
 Open `sudo nano /etc/default/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/cloudflared"><b>`cloudflared`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
-Or do it from command line:
+Or change it from command line:
 
-
+(IPv4&IPv6 will be activated)
 <details><summary>Quad9</summary>
 
 ```
@@ -66,8 +66,9 @@ sudo sed -i '10s/'#'/''/g' /etc/default/cloudflared
 ![image](https://user-images.githubusercontent.com/18756975/174670663-0a29d8ce-5d48-4320-a04b-46362e63b0f9.png)
 
 Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/blob/9b8e0759505e121b3a960a9e97d4a3997b9ef0be/unbound.conf#L171"><b>`unbound.conf`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
-Or do it from command line:
+Or change it from command line:
 
+(IPv4&IPv6 will be activated)
 <details><summary>Quad9</summary>
 
 ```
@@ -122,8 +123,9 @@ awk '{sub(/[#]forward-addr: 94.140.14.14/,"forward-addr: 94.140.14.14") || sub(/
 
 
 Open `sudo nano /etc/stubby/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/blob/9b8e0759505e121b3a960a9e97d4a3997b9ef0be/stubby.yml#L133"><b>`stubby.yml`</b></a> and uncomment your preferred DNS server(remove # in front of lines).<br>
-Or do it from command line:
+Or change it from command line:
 
+(IPv4&IPv6 will be activated)
 <details><summary>Quad9</summary>
 
 ```
