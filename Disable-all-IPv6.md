@@ -43,10 +43,20 @@
 * Set `SinkholeIPv6Lookups=No`
 #
 
-**7.**  Go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
+**7.**  For DYNU go to https://www.dynu.com/en-US/ControlPanel/DDNS and select _Manage your hostname_(pencil under actions) and *turn off* `Wildcard IPv6 Alias` & `Enable IPv6 Address`
 #
 
 **8.** In WireGuard, do not set `fe80::1/0` in AllowedIPs
-#
 
-***_Reboot pi_***
+#
+**9.** In Linux run:
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+```
+_to turn back on set to 0_
+
+#
+**10.** In Windows go to `network settings` / `change adapter options`, right click in `properties` and turn of IPv6 
+
