@@ -10,7 +10,7 @@ A free <a href="https://www.google.com/search?q=What+is+purpose+of+SSL+certifica
 ### [An ACME Shell script](https://github.com/acmesh-official/acme.sh) - A pure Unix shell script implementing ACME client protocol 
 
 Install script:
-```
+```bash
 curl https://get.acme.sh | sh -s email=my@example.com
 ```
 `IMPORANT:`_After the installation, you must close the current terminal and reopen it to make the alias take effect._
@@ -18,11 +18,11 @@ curl https://get.acme.sh | sh -s email=my@example.com
 ### acme.sh is in constant development, so it's strongly recommended to use the latest code
 
 Enable auto upgrade:
-```
+```bash
 acme.sh --upgrade --auto-upgrade
 ```
 Disable auto upgrade:
-```
+```bash
 acme.sh --upgrade --auto-upgrade 0
 ```
 
@@ -32,28 +32,28 @@ acme.sh --upgrade --auto-upgrade 0
 Get Dynu API credentials from your [Dynu account](https://www.dynu.com/en-US/ControlPanel/APICredentials):
 <h2 align="center"><img src="https://i.imgur.com/XdJkNLg.png" width= "700"></h2>
 
-Export clientId and secret :
-```
+Export ClientId and Secret :
+```bash
 export Dynu_ClientId=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 export Dynu_Secret=yyyyyyyyyyyyyyyyyyyyyyyyy
 ```
 ### Issue a cert from `Zerossl`:
-```
+```bash
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server zerossl
 ```
 
 ### Issue a cert from `Let's Encrypt`:
-```
+```bash
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server letsencrypt
 ```
 or
 
 For Letsencrypt.org _[production](https://community.letsencrypt.org/t/acme-v2-production-environment-wildcards/55578)_ server:
-```
+```bash
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server letsencrypt --preferred-chain "ISRG"
 ```
 For letsencrypt.org _[staging](https://letsencrypt.org/docs/staging-environment/)_ server:
-```
+```bash
 acme.sh --issue --dns dns_dynu -d YOUR-DOMAIN --server letsencrypt --preferred-chain "(STAGING) Pretend Pear X1"
 ```
 <h1 align="center"><img src="https://i.imgur.com/ZkUcfdn.png" width= "65%"></h1>
@@ -73,22 +73,22 @@ Go to AdGuard Home admin panel encryption settings:
 ### FreeDNS
 
 Export credentials:
-```
+```bash
 export FREEDNS_User="yourusername"
 export FREEDNS_Password="yourpassword"
 ```
 Issue certificate:
-```
-acme.sh --issue --dns dns_freedns -d....
+```bash
+acme.sh --issue --dns dns_freedns -d YOUR-DOMAIN..........
 ```
 
 ### DuckDNS
 
 Export credentials:
-```
+```bash
 export DuckDNS_Token="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 Issue certificate:
-```
-acme.sh --issue --dns dns_duckdns -d....
+```bash
+acme.sh --issue --dns dns_duckdns -d YOUR-DOMAIN..........
 ```
