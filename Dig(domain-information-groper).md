@@ -19,71 +19,71 @@
 _Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds._
 
 Open PowerShell as administrator and enable `Virtual Machine Platform` & `Windows Subsystem for Linux`:
-```
+```bash
 dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 ```
-```
+```bash
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
 
 Restart your machine to complete the installation and then select `WSL version 2` using PowerShell as administrator:
-```
+```bash
 wsl --set-default-version 2
 ```
 
 Install a Linux distribution from Microsoft Store app or if store is not available, you can download and manually install Linux distributions from https://learn.microsoft.com/en-us/windows/wsl/install-manual#downloading-distributions
 
 Once the distribution has been downloaded, navigate to the folder containing the download and run the following command in that directory, where app-name is the name of the Linux distribution .appx or .appxBundle file.
-```
+```bash
 Add-AppxPackage .\app_name.appx
 ```
 Once the process of installing your Linux distribution with WSL is complete, open the distribution using the start menu search. You will be asked to create a username and password for your Linux distribution. Once finish it can be started in PowerShell using `wsl` command and check dig version using `dig -v`.<br>
 If dig not installed, run:
-```
+```bash
 sudo apt install dnsutils
 ```
 #
 ### For Android install termux from its [repo](https://github.com/termux/termux-app/releases)(PlayStore version is outdated)
 
 Upgrade packages:
-```
+```bash
 pkg upgrade
 ```
 Install dig:
-```
+```bash
 pkg install dnsutils
 ```
 ----
 ### Basic commands
 
 To query domain “A” record
-```
+```bash
 dig google.com
 ```
 
 Query specific name server
-```
+```bash
 dig google.com @8.8.8.8
 ```
 
 Specify port number
-```
+```bash
 dig @8.8.8.8 -p 53 google.com
 ```
 
 Using IPv4 & IPv6<br>
 By default dig queries are running over the IPv4 network, we can specify to use the IPv4 with the “-4” option, or alternatively to use the IPv6 with the “-6” option.
-```
+```bash
 dig -4 @8.8.8.8 google.com  
 ```
-```
+```bash
 dig -6 @2001:4860:4860::8888 google.com
 ```
 Localhost
-```
+```bash
 dig @127.0.0.1 google.com  
 ```
-```
+```bash
 dig @fe80::1 google.com
 ```
 
