@@ -8,29 +8,29 @@ Unbound is a validating, recursive, caching DNS resolver. It is designed to be f
 <br>
 
 **1**. Create unbound user account:
-```
+```bash
 sudo useradd -M unbound && sudo usermod -L unbound && sudo usermod -a -G unbound unbound
 ```
 
 **2**. Download needed library components:
-```
+```bash
 sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev && sudo apt install -y libsystemd-dev
 ```
 
 **3**. Download the tarball of the latest version and untar it:
-```
+```bash
 wget https://nlnetlabs.nl/downloads/unbound/unbound-latest.tar.gz && tar xzf unbound-latest.tar.gz
 ```
 Or can also get latest package from repo: https://github.com/NLnetLabs/unbound/tags
 
 **4**. Enter package directory:
-```
+```bash
 cd unbound-{version#}
 ```
 (use `ls` command to see package directory version)
 
 **5**. Configure:
-```
+```bash
 ./configure --prefix=/usr --sysconfdir=/etc --with-conf-file=/etc/unbound/unbound.conf.d/unbound.conf --with-run-dir=/var/lib/unbound --with-rootkey-file=/var/lib/unbound/root.key --enable-subnet --enable-ipset --enable-cachedb --enable-checking --with-libhiredis --with-libevent --enable-systemd
 ```
 <details><summary>List of configurables </summary>
@@ -269,61 +269,61 @@ Report bugs to <unbound-bugs@nlnetlabs.nl or https://github.com/NLnetLabs/unboun
  </details>
 
 **6**. Make and install:
-```
+```bash
 make && sudo make install
 ```
 
 Create unbound directory and set permission:
-```
+```bash
 sudo mkdir /var/lib/unbound && sudo chown unbound:unbound /var/lib/unbound/
 ```
 
 **7**. Download trust anchor root key:
-```
+```bash
 sudo unbound-anchor && sudo mv root.key /var/lib/unbound/
 ```
 
 **8**. Download root hints:
-```
+```bash
 sudo wget -O root.hints https://www.internic.net/domain/named.root && sudo mv root.hints /var/lib/unbound/
 ```
 `IMPORTANT:` This needs to update every 6 months using [cron job](https://www.google.com/search?q=How+does+cron+job+work%3F&client=firefox-b-d&sxsrf=ALiCzsbaAmCCZqLJt2cOtQ3UXn7wxrWD3Q%3A1651353477111&ei=hadtYt-vBoavqtsP_fGX4Ak&ved=0ahUKEwifhpuL27z3AhWGl2oFHf34BZwQ4dUDCA0&uact=5&oq=How+does+cron+job+work%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCAAQRxCwAzoHCAAQsAMQQ0oECEEYAEoECEYYAFDTAVjTAWDRBmgBcAF4AIABfYgBfZIBAzAuMZgBAKABAqABAcgBCcABAQ&sclient=gws-wiz).<br>Enter in command line `crontab -e`, it will ask select an editor(choose 1), paste these lines at the bottom of crontab and save _(control+x then y then enter)_:
-```
+```bash
 1 0 1 */6 * wget -O root.hints https://www.internic.net/domain/named.root
 2 0 1 */6 * sudo mv root.hints /var/lib/unbound/
 ```
 
 **9**. Create log file and set permission:
-```
+```bash
 sudo touch /var/lib/unbound/unbound.logs && sudo chown unbound:unbound /var/lib/unbound/unbound.logs
 ```
 
 **10**. Download unbound configuration file with DNS over TLS settings and replace in unbound folder:
-```
+```bash
 wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
  - Choose DNS provider<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/wiki/DNS-Providers#unbound"><b>🔗click here🔗</b></a>
 
 **11**. Some `path` need to be changed in `unbound.conf`and from the one set by the built-in package manager. You can change it manually or automatically from command line:
-```
+```bash
 awk '{sub(/[#]auto-trust-anchor-file/,"auto-trust-anchor-file") || sub(/[#]chroot/,"chroot") || sub(/dev/,"var") && sub(/null/,"lib/unbound/unbound.logs")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
  - Manually:
 
 Un-comment `auto-trust-anchor-file`([line 43](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/049c25ccc70bfb1d90c7f602c2199dbfdf2cdb3a/unbound.conf#L43)) to enable `DNSSEC`
-```py
+```bash
     # enable DNSSEC
     auto-trust-anchor-file: "/var/lib/unbound/root.key"
 ```
 
 Un-comment `chroot`([line 46](https://github.com/trinib/AdGuard-WireGuard-Unbound-DNScrypt/blob/f75addccb0575463b57283a995927fd9802c868f/unbound.conf#L46)) to access permission for systemd
-```py
+```bash
     # Can be uncommented if you do not need file access protection
     chroot: ""
 ```
 
 Change log file location([line 148](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/68726b2c1e24d1940ac82775be9aa76748f564d2/unbound.conf#L148)) to `/var/lib/unbound/`
-```py
+```bash
     # Do not print log lines that say why queries return SERVFAIL to clients
     logfile: /var/lib/unbound/unbound.logs
 ```
@@ -331,7 +331,7 @@ Change log file location([line 148](https://github.com/trinib/AdGuard-WireGuard-
 
 #
 ### Create service to boot at startup:
-```
+```bash
 sudo nano /lib/systemd/system/unbound.service
 ```
 
@@ -355,12 +355,12 @@ WantedBy=multi-user.target
 ```
 
 Enable and start unbound service:
-```
+```bash
 sudo systemctl enable unbound && sudo systemctl start unbound
 ```
 
 Check version and status:
-```
+```bash
 unbound -V && sudo systemctl status unbound
 ```
 ![image](https://user-images.githubusercontent.com/18756975/173188958-a319fa57-84c6-4232-a9d1-4b824d88a277.png)
