@@ -35,44 +35,44 @@ If using other OS, change location.<br>For example: `home/username or /root`
 ### IPv4
 
 4. Need to install <a href="https://ddclient.net/"><b>DDclient</b></a> to update external **IPv4** address when it changes:
-           
-       sudo apt-get install ddclient -y
- 
+```bash           
+sudo apt-get install ddclient -y
+```
 _It will show to a setup screen, keep pressing enter until installation is done._
         
 5. Open DDclient configuration file:
-    
-       sudo nano /etc/ddclient.conf
-
+```bash  
+sudo nano /etc/ddclient.conf
+```
 6. Copy&Paste text below, just change to your username, password, domain name:
-     
-       # ddclient configuration for Dynu
-       #
-       # /etc/ddclient.conf
-       # Check every 5 minutes
-       daemon=600
-       # Log update msgs to syslog
-       syslog=no
-       # Record PID in file
-       pid=/var/run/ddclient.pid
-       # Get ip from server
-       use=web, web=checkip.dynu.com/, web-skip='IP Address'
-       # IP update server
-       server=api.dynu.com
-       protocol=dyndns2
-       # Your info
-       login=USERNAME
-       password=PASSWORD
-       DOMAINNAME
-
+```bash    
+# ddclient configuration for Dynu
+#
+# /etc/ddclient.conf
+# Check every 5 minutes
+daemon=600
+# Log update msgs to syslog
+syslog=no
+# Record PID in file
+pid=/var/run/ddclient.pid
+# Get ip from server
+use=web, web=checkip.dynu.com/, web-skip='IP Address'
+# IP update server
+server=api.dynu.com
+protocol=dyndns2
+# Your info
+login=USERNAME
+=PASSWORD
+DOMAINNAME
+```
 7. Put all the parameters in the configuration file before running DDclient:
- 
-       sudo /usr/sbin/ddclient -daemon 300 -syslog
-      
+```bash 
+sudo /usr/sbin/ddclient -daemon 300 -syslog
+```
 8. Start DDclient daemon:
-
-       sudo systemctl restart ddclient && sudo systemctl start ddclient
- 
+```bash
+sudo systemctl restart ddclient && sudo systemctl start ddclient
+```
 Reboot router and check in dynu control panel to see if IPv4 updated. _(keep note on the last external IP you had or manually change it to something random in dynu settings before)_
  
 ### IPv6
@@ -80,27 +80,27 @@ Reboot router and check in dynu control panel to see if IPv4 updated. _(keep not
 Need to use a `update URL` command script method for IPv6 because DDclient can only update one record (A or AAA) at a time according to <a href="https://github.com/ddclient/ddclient/blob/master/docs/ipv6-design-doc.md#design-doc-ipv6-support"><b>docs</b></a>.
  
 9. Need to create a script file to update dns service:
-
-       sudo nano dynu.sh
-
-10. Copy&Paste this line but with your own username and passowrd:
-
-        echo url="https://api.dynu.com/nic/update?username=USERNAME&password=PASSWORD" | curl -k -o /home/pi/dynu.log -K -
-
-11. Set permission to the file:
-
-        sudo chmod 700 dynu.sh
-
-12. Run this command to check if dynudns updated. Go to https://www.dynu.com/en-US/ControlPanel/DDNS/ and under `LAST UPDATED`, you will see time updated.
-
-        sudo /home/pi/dynu.sh
-
-13. Use a cron job to make the script run every 5 minutes:
-
-        crontab -e
-
-  - Add the following at the bottom of crontab:
+```bash
+sudo nano dynu.sh
 ```
+10. Copy&Paste this line but with your own username and passowrd:
+```bash
+echo url="https://api.dynu.com/nic/update?username=USERNAME&password=PASSWORD" | curl -k -o /home/pi/dynu.log -K -
+```
+11. Set permission to the file:
+```bash
+sudo chmod 700 dynu.sh
+```
+12. Run this command to check if dynudns updated. Go to https://www.dynu.com/en-US/ControlPanel/DDNS/ and under `LAST UPDATED`, you will see time updated.
+```bash
+sudo /home/pi/dynu.sh
+```
+13. Use a cron job to make the script run every 5 minutes:
+```bash
+crontab -e
+```
+  - Add the following at the bottom of crontab:
+```bash
 */5 * * * * sudo /home/pi/dynu.sh >/dev/null 2>&1
 ```
       
@@ -116,32 +116,32 @@ DONE !
  <img src="https://i.imgur.com/YHZC7J8.jpg">
 
 3. Create a script to update external **IP** address when it changes:
-           
-       sudo nano free.sh
-       
+```bash          
+sudo nano free.sh
+```    
 4. Copy&Paste this line but with your token:
- 
-       echo url="https://freedns.afraid.org/dynamic/update.php?YOURTOKEN" | curl -k -o /home/pi/free.log -K -
-        
+```bash
+echo url="https://freedns.afraid.org/dynamic/update.php?YOURTOKEN" | curl -k -o /home/pi/free.log -K -
+```       
  * To get token go to https://freedns.afraid.org/dynamic/ and click `direct url` at the botton.At the end of the link in address bar you will see token
     
  <p align="center">
   <img src="https://i.imgur.com/oR4Icyw.jpg">
         
 5. Set permission to the file :
-    
-       sudo chmod 700 free.sh
-
-6. Run this command to check if freedns updated. Go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external IP(both records are updated A and AAA).
-     
-       sudo /home/pi/free.sh
-      
-7. Use a cron job to make the script run every 5 minutes
-
-       crontab -e
-        
-  - Add the following at the bottom of crontab:
+```bash    
+sudo chmod 700 free.sh
 ```
+6. Run this command to check if freedns updated. Go to https://freedns.afraid.org/subdomain/ and check if destination option changed to your external IP(both records are updated A and AAA).
+```bash
+sudo /home/pi/free.sh
+```
+7. Use a cron job to make the script run every 5 minutes
+```bash
+crontab -e
+```
+  - Add the following at the bottom of crontab:
+```bash
 */5 * * * * sudo /home/pi/free.sh >/dev/null 2>&1
 ```
   
@@ -150,7 +150,7 @@ DONE !
 ### Optional:
 
 - Use DDclient instead to update IP for freedns.afraid.org, copy&paste text below in /etc/ddclient.conf:
-```       
+```bash    
 daemon=5m
 timeout=10
 syslog=no # log update msgs to syslog
@@ -188,32 +188,32 @@ DONE !
  <img src="https://i.imgur.com/K8m6Jhf.jpg">
 
 3. Create a script to update DNS service:
-
-       sudo nano duck.sh
-
+```bash
+sudo nano duck.sh
+```
 4. Copy&Paste this line but with your own domain name and token :
-
-       echo url="https://www.duckdns.org/update?domains=YOURDOMAIN&token=YOURVALUE" | curl -k -o /home/pi/duck.log -K -
-
+```bash
+echo url="https://www.duckdns.org/update?domains=YOURDOMAIN&token=YOURVALUE" | curl -k -o /home/pi/duck.log -K -
+```
  * Get token on the site main page
 
 <p align="center">
  <img src="https://i.imgur.com/zG47ril.jpg">
 
 5. Set permission to the file :
-
-       sudo chmod 700 duck.sh
-
-6. Run this command to check if duckdns updated. Go to https://www.duckdns.org/ and under `CHANGED`, you will see time updated
-
-       sudo /home/pi/duck.sh
-
-7. Use a cron job to make the script run every 5 minutes
-
-        sudo crontab -e
-
-  - Add the following at the bottom of crontab:
+```bash
+sudo chmod 700 duck.sh
 ```
+6. Run this command to check if duckdns updated. Go to https://www.duckdns.org/ and under `CHANGED`, you will see time updated
+```bash
+sudo /home/pi/duck.sh
+```
+7. Use a cron job to make the script run every 5 minutes
+```bash
+sudo crontab -e
+```
+  - Add the following at the bottom of crontab:
+```bash
 */5 * * * * sudo /home/pi/duck.sh >/dev/null 2>&1
 ```
 DONE !
