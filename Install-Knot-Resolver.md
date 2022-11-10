@@ -2,7 +2,7 @@
  <img src="https://i.imgur.com/F3b8xRW.png" width=340px height=90px><br>The <a href="https://www.knot-resolver.cz/"><b>Knot Resolver</b></a> is a caching DNS resolver scalable from huge resolver farms down to home network routers
 
 The packages available in distribution repositories of Debian and Ubuntu are **outdated**.<br>Manually download latest package and install:
-```
+```bash
 wget https://secure.nic.cz/files/knot-resolver/knot-resolver-release.deb
 dpkg -i knot-resolver-release.deb
 apt update
@@ -10,18 +10,18 @@ apt install -y knot-resolver
 ```
 
 Download root hints:
-```
+```bash
 sudo wget -O root.hints https://www.internic.net/domain/named.root && mv root.hints /etc/knot-resolver/
 ```
 
 Root hints needs to update every 6 months using [cron job](https://www.google.com/search?q=How+does+cron+job+work%3F&client=firefox-b-d&sxsrf=ALiCzsbaAmCCZqLJt2cOtQ3UXn7wxrWD3Q%3A1651353477111&ei=hadtYt-vBoavqtsP_fGX4Ak&ved=0ahUKEwifhpuL27z3AhWGl2oFHf34BZwQ4dUDCA0&uact=5&oq=How+does+cron+job+work%3F&gs_lcp=Cgdnd3Mtd2l6EAMyBggAEBYQHjoHCAAQRxCwAzoHCAAQsAMQQ0oECEEYAEoECEYYAFDTAVjTAWDRBmgBcAF4AIABfYgBfZIBAzAuMZgBAKABAqABAcgBCcABAQ&sclient=gws-wiz):
-```
+```bash
 1 0 1 */6 * sudo wget -O root.hints https://www.internic.net/domain/named.root
 2 0 1 */6 * sudo mv root.hints /etc/knot-resolver/
 ```
 
 Remove old knot config file and re-create:
-```
+```bash
 sudo rm /etc/knot-resolver/kresd.conf && sudo nano /etc/knot-resolver/kresd.conf
 ```
 
@@ -46,7 +46,7 @@ net.listen('127.0.0.1', 53, { kind = 'dns' })
 -- Load useful modules
 modules = {
 	
-	'policy',                -- Block queries to local zones/bad sites
+	'policy',                    -- Block queries to local zones/bad sites
         'hints > iterate',       -- Allow loading /etc/hosts or custom root hints
         'serve_stale < cache',   -- Allows stale-ness by up to one day, after roughly four seconds trying to contact the servers
         'workarounds < iterate', -- Alters resolver behavior on specific broken sub-domains
@@ -161,12 +161,12 @@ _Save file (control+x then y then enter)_
 
 
 Enable and start knot service:
-```
+```bash
 sudo systemctl enable kresd@1.service && sudo systemctl start kresd@1.service
 ```
 
 Check status:
-```
+```bash
 sudo systemctl status kresd@1.service
 ```
 
