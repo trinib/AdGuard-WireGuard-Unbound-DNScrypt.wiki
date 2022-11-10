@@ -28,7 +28,7 @@
 28. [jwhois](https://github.com/jonasob/jwhois/) ( improved whois) – client for the whois service.
 29. [lsof](https://cheat.sh/lsof) – reveal information about your network sockets.
 30. [lynis](https://cisofy.com/lynis/) \- Auditing, system hardening, compliance testing.
-31. [massdns](https://github.com/blechschmidt/massdns) – A high-performance DNS stub resolver for bulk lookups and reconnaissance (subdomain enumeration).
+31. [massdns](https://github.com/blechschmidt/massdns) – A high-performance DNS stub resolver for bulk lookups and reconnaissance.
 32. [mtr](http://www.bitwizard.nl/mtr/) – network diagnostic tool.
 33. [ncat](https://nmap.org/ncat/) – much-improved re-implementation of the venerable [Netcat](http://sectools.org/tool/netcat/).
 34. [net-tools](http://net-tools.sourceforge.net/) – the collection of base networking utilities for Linux.
@@ -47,7 +47,7 @@
 47. [paping](https://github.com/rampageX/paping) \- TCP ping on specific port.
 48. [ping](https://en.wikipedia.org/wiki/Ping_(networking_utility)) – send icmp echo\_request to network hosts.
 49. [q](https://github.com/natesales/q) – A tiny command line DNS client with support for UDP, TCP, DoT, DoH, DoQ and ODoH.
-50. [reverse-ip](https://github.com/404rgr/reverse-ip) – Takes a domain or IP address and does a reverse lookup to quickly shows all other domains hosted from the same server.
+50. [reverse-ip](https://github.com/404rgr/reverse-ip) – Reverse lookup tool
 51. [slurm](https://github.com/mattthias/slurm) – yet another network load monitor.
 52. [smokeping](https://oss.oetiker.ch/smokeping/) –  A tool to keep track of your network latency.
 53. [snort](https://www.snort.org/) – A lightweight network intrusion detection system.
