@@ -62,7 +62,7 @@ server=api.dynu.com
 protocol=dyndns2
 # Your info
 login=USERNAME
-=PASSWORD
+password=PASSWORD
 DOMAINNAME
 ```
 7. Put all the parameters in the configuration file before running DDclient:
