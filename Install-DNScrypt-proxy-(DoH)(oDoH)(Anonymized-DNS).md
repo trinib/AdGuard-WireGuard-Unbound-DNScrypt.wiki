@@ -9,21 +9,21 @@
 <p>
 
 Switch to [opt](https://www.google.com/search?client=firefox-b-d&q=opt+directory) directory:
-```
+```bash
 cd /opt
 ```
 Download package:
  
 Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm-x.x.x.tar.gz` and copy link. In terminal type **"sudo wget copiedlink"**. For example:
-```
+```bash
 sudo wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm-2.1.1.tar.gz
 ```
 Extract(use `ls` command to see name of package):
-```
+```bash
 sudo tar -xvf dnscrypt-proxy-linux_arm-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
-```
+```bash
 cd linux-arm && sudo nano dnscrypt-proxy.toml
 ```
 
@@ -35,21 +35,21 @@ cd linux-arm && sudo nano dnscrypt-proxy.toml
 <p>
 
 Switch to [opt](https://www.google.com/search?client=firefox-b-d&q=opt+directory) directory:
-```
+```bash
 cd /opt
 ```
 Download package:
  
 Go to https://github.com/DNSCrypt/dnscrypt-proxy/releases/, right click on `dnscrypt-proxy-linux_arm64-x.x.x.tar.gz` and copy link. In terminal type **"sudo wget copiedlink"**. For example:
-```
+```bash
 sudo wget https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.1/dnscrypt-proxy-linux_arm64-2.1.1.tar.gz
 ```
 Extract(use `ls` command to see name of package):
-```
+```bash
 sudo tar -xvf dnscrypt-proxy-linux_arm64-x.x.x.tar.gz
 ```
 Go to the package directory and create dnscrypt-proxy configuration file:
-```
+```bash
 cd linux-arm64 && sudo nano dnscrypt-proxy.toml
 ```
 
@@ -62,7 +62,7 @@ If using with **_Unbound_**, run DNScrypt-proxy as a forwarder for a local DNS c
 
 In order to forward queries from a local DNS cache, it should listen on a port different from the [`default 53`](https://www.google.com/search?q=what+is+port+53&client=firefox-b-d&sxsrf=ALiCzsbN74O_KOObOg1eighSx67R1o7pBA%3A1651921898862&ei=6lN2YrKnNLHMwbkP6dim2Aw&ved=0ahUKEwiyxOnPoM33AhUxZjABHWmsCcsQ4dUDCA0&uact=5&oq=what+is+port+53&gs_lcp=Cgdnd3Mtd2l6EAMyBAgjECcyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQyBQgAEIAEMgUIABCABDIFCAAQgAQ6BwgAEEcQsAM6BwgjEOoCECc6CggAELEDEIMBEEM6CAgAEIAEELEDOggIABCxAxCDAToLCAAQgAQQsQMQgwE6BwgjELECECc6BwguEIAEEAo6BwgAEIAEEAo6BAgAEEM6CgguEIAEENQCEAo6BQgAELEDOgUIABCRAjoFCC4QgARKBAhBGABKBAhGGABQiAFYsC5goS9oBXABeAGAAagCiAGSEJIBBjEuMTUuMZgBAKABAbABCsgBCMABAQ&sclient=gws-wiz), DNS cache itself needs to listen on 53(using by Unbound) and query DNScrypt-proxy on a different port. <br>For example:
 
-```
+```bash
 listen_addresses = ['127.0.0.1:5353', '[::1]:5353']
 ```
 _(can also try ports 5335, 6053, 53000)_
@@ -78,7 +78,7 @@ This example is using 1 to 2 servers and relays, you can add more and extra feat
 
 Copy and paste the following settings to `dnscrypt-proxy.toml` file <br> _(it is currently set for **DoH[Cloudflare]** only, please read info provided in file and edit to suit)_:
 
-```py
+```bash
 ### More info about dnscrypt-proxy configuration settings
 ##go to: https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
 
@@ -169,13 +169,13 @@ sudo mkdir –p /var/cache/dnscrypt-proxy
 ```
 
 Check status:
-```
+```bash
 sudo ./dnscrypt-proxy
 ```
 `FIX:`_If the port you're using shows `already in use`(for example on the current Raspberry OS avahi-daemon is installed and using port 5353 by default), check what is using it and **stop&disable or uninstall** it's service_:
 
 Check port:
-```
+```bash
 sudo netstat -anp | grep 5353 
 or
 sudo lsof -i :53
@@ -186,14 +186,14 @@ sudo lsof -i :53
 <br>
 
 Install and start the DNScrypt proxy as a system service:
-```
+```bash
 sudo ./dnscrypt-proxy -service install && sudo ./dnscrypt-proxy -service start && cd
 ```
 _**Reboot if necessary**_
 
 
 Check service status:
-```
+```bash
 sudo systemctl status dnscrypt-proxy.service
 ```
 
@@ -204,17 +204,17 @@ Example for **oDoH(Oblivious DoH)**:
 ### Configure Unbound and DNScrypt
 
 If not done already, download unbound [configuration](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf) file with DNS over TLS settings and move it to unbound folder.
-```
+```bash
 sudo wget https://raw.githubusercontent.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/main/unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 Forward DNScrypt address in Unbound upstreams. Open `sudo nano /etc/unbound/unbound.conf.d/`<a href="https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/blob/main/unbound.conf"><b>`unbound.conf`</b></a> and uncomment DNScrypt address(remove # infront of line):<br>
 Or do it from command line:
-```
+```bash
 sudo awk '{sub(/[#]forward-addr: 127.0.0.1@5353/,"forward-addr: 127.0.0.1@5353") || sub(/[#]forward-addr: ::1@5353/,"forward-addr: ::1@5353")}1' /etc/unbound/unbound.conf.d/unbound.conf > unbound.conf && sudo mv unbound.conf /etc/unbound/unbound.conf.d/
 ```
 
 Restart Unbound
-```
+```bash
 sudo systemctl restart unbound
 ```
 DONE !
