@@ -22,9 +22,9 @@ Permit Internet acces(if have) | yes
 👊BIG THANKS👊 for this installation script from <a href="https://github.com/Nyr/openvpn-install"><b>Nyr</b></a>. Follow to keep updated.<br>(<a href="https://www.pivpn.io/"><b>PIVPN</b></a> can also be used)
  
 Install OpenVPN type in terminal:
- 
-    wget https://git.io/vpn -O openvpn-install.sh && sudo bash openvpn-install.sh
-  
+```bash
+wget https://git.io/vpn -O openvpn-install.sh && sudo bash openvpn-install.sh
+```
 * The script is going to ask you for the hostname that you want to use for the VPN. _If_ you have static ip then continue or else type the dynamic DNS domain that you created from the <a href="https://github.com/trinib/Adguard-Wireguard-Unbound-Cloudflare/blob/main/Dns-Service-Guide.md"><b>instructions</b></a>. For example:trinibvpn.freeddns.org
 
 * For protocol option select 1 for `UDP` 
@@ -36,9 +36,9 @@ Install OpenVPN type in terminal:
 * Wait until the installation is finished, you will see "The client configuration is available in: /root/yourclientname.ovpn"
   
 * Then create txt file with any name on pc and copy&paste the text from config client ovpn file. To see text, type in terminal:
-  
-      sudo cat /root/yourclientname.ovpn
-  
+```bash
+sudo cat /root/yourclientname.ovpn
+```  
 * Highlight all the text and paste it in the txt file on pc and save. Then rename the extention from `txt` to `ovpn`. Now you have config file for that OpenVPN client.
   
 ### Connecting To The VPN From A PC (Windows)
