@@ -25,7 +25,7 @@ _xxxxxx is NextDNS [account ID](https://my.nextdns.io/login)_
 [NextDNS CLI Client](https://github.com/nextdns/nextdns)
 
 ### Using Installer
-```
+```bash
 sh -c "$(curl -sL https://nextdns.io/install)"
 ```
 _If installer fails, manually install it_
@@ -39,7 +39,7 @@ select **no** for:
 ### Manual Install
 
 Install the binary:
-```
+```bash
 sudo wget -qO /usr/share/keyrings/nextdns.gpg https://repo.nextdns.io/nextdns.gpg
 echo "deb [signed-by=/usr/share/keyrings/nextdns.gpg] https://repo.nextdns.io/deb stable main" | sudo tee /etc/apt/sources.list.d/nextdns.list
 sudo apt install apt-transport-https # only necessary on Debian
@@ -48,10 +48,10 @@ sudo apt install nextdns
 ```
 
 Open NextdDNS configuration file and replace port `53`(using by Unbound) to `5335`:
-```
+```bash
 sudo nano /etc/nextdns.conf
 ```
-```
+```bash
 control /var/run/nextdns.sock
 cache-max-age 0s
 detect-captive-portals false
@@ -75,7 +75,7 @@ bogus-priv true
 max-inflight-requests 256
 ```
 Add to AdGuard servers:
-```
+```bash
 127.0.0.1@5335
 ```
 
