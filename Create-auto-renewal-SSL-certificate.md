@@ -79,7 +79,7 @@ export FREEDNS_Password="yourpassword"
 ```
 Issue certificate:
 ```bash
-acme.sh --issue --dns dns_freedns -d YOUR-DOMAIN
+acme.sh --issue --dns dns_freedns -d YOUR-DOMAIN --server CERT
 ```
 
 ### DuckDNS
@@ -90,5 +90,5 @@ export DuckDNS_Token="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 Issue certificate:
 ```bash
-acme.sh --issue --dns dns_duckdns -d YOUR-DOMAIN
+acme.sh --issue --dns dns_duckdns -d YOUR-DOMAIN --server CERT
 ```
