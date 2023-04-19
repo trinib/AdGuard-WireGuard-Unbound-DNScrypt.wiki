@@ -16,6 +16,7 @@ sudo useradd -M unbound && sudo usermod -L unbound && sudo usermod -a -G unbound
 ```bash
 sudo apt install -y libunbound-dev && sudo apt install -y libevent-dev && sudo apt install -y build-essential && sudo apt install -y libssl-dev && sudo apt install -y libexpat1-dev && sudo apt install -y bison && sudo apt install -y flex && sudo apt install -y libmnl-dev && sudo apt install -y libhiredis-dev && sudo apt install -y libsystemd-dev
 ```
+_For DietPi **pkg-config** package (`apt install -y install pkg-config`) might be needed._
 
 **3**. Download the tarball of the latest version and untar it:
 ```bash
