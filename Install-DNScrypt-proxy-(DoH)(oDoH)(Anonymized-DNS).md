@@ -219,13 +219,36 @@ sudo systemctl restart unbound
 ```
 DONE !
 
-`WARNING:`DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
+> [!WARNING]
+> DNScrypt and Stubby **cannot** be used together when both are set to run as a forwarder, else redundant caching will occur.
 
 #
 
-### Optional
-#### Load Balancing
-DNScrypt-proxy comes with a [load balancing](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#load-balancing) algorithm. It will send consecutive DNS queries to different DNS servers randomly choosen from a sorted (fastest to slowest) set of a choosen option size.<br>[Discussions#36](https://github.com/trinib/AdGuard-WireGuard-Unbound-Cloudflare/discussions/36)
+> [!TIP]
+> ### Optional
+> #### Load Balancing
+> DNScrypt-proxy comes with a [load balancing](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Load-Balancing-Options#load-balancing) algorithm. It will send consecutive DNS queries to different DNS servers randomly choosen from a sorted (fastest to slowest) set of a choosen option size.
+
+Use one of the 4 values of the "lb_strategy" parameter. Just add your choosen setting to dnscrypt-proxy.toml.
+
+Always pick the fastest server in the list
+```
+lb_strategy = 'first'
+```
+Randomly choose between the top 2 fastest servers
+```
+lb_strategy = 'p2'
+```
+Randomly choose between the top fastest half of all servers
+```
+lb_strategy = 'ph'
+```
+Just picks any random server from the list
+```
+lb_strategy = 'random'
+```
+> [!NOTE]
+If you enable logging and have a look at the dnscrypt-proxy log, you will see the response times of all your servers when the proxy starts
 
 #
 ### Auto-update DNScrypt proxy package<a href="https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Updates"><b>🔗click here🔗</b></a>.
