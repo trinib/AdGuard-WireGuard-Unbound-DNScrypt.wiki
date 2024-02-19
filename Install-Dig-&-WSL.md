@@ -64,9 +64,11 @@ Add-AppxPackage .\app_name.appx
 ```
 
 <br>
-Once the process of installing your Linux distribution with WSL is complete _(it will be installed to Windows Apps)_, open the distribution using the start menu search. 
 
-<img src="https://i.imgur.com/Lzt3RS2.png" width= "300px">
+Once the process of installing your Linux distribution with WSL is complete _(it will be installed to Windows Apps)_, open the distribution using the start menu search.
+
+<p align="left">
+<img src="https://i.imgur.com/Lzt3RS2.png" width= "300px"></p>
 
 You will be asked to create a username and password for your Linux distribution. Once finish it can be started in PowerShell using `wsl` command and check dig version using `dig -v`.<br>
 If dig not installed, run:
