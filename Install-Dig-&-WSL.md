@@ -5,7 +5,9 @@
 # Installation
 ### BIND9 version [9.16.x](https://www.isc.org/download/) and its tools is the last branch of development with native support for _Windows_
 
-- Extract the downloaded file and install BIND in the following directory: `C:\Program Files\ISC BIND 9`. Select the `Tools Only check box`.
+- [Download zip](https://downloads.isc.org/isc/bind9/9.16.48/BIND9.16.48.x64.zip), open and run `BINDInstall.exe` file.
+
+- Install BIND in the following directory: `C:\Program Files\ISC BIND 9`. Select the `Tools Only check box`.
 - Once BIND is installed, open `Control Panel`, and then open `System`.
 - Open `advanced system settings` from right tab, click `Environment Variables`.
 - Under `System Variables`, select Path, and then click Edit.
@@ -15,16 +17,16 @@
 #
 ## Option 2
 ### Use Windows Subsystem for Linux(WSL) to get the latest versions of dig from [dnsutils package](https://packages.debian.org/buster/dnsutils) or [build BIND9](https://github.com/isc-projects/bind9/blob/main/doc/arm/build.inc.rst)
-> [!NOTE]
-> _Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds._
+> [!CAUTION]
+> Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds.
 
 - Download the latest package:
 
-x64 based PC - https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi<br>
-arm64 based PC - https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi
+[x64 based PC](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi) <br>
+[arm64 based PC](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi)
 
 > [!TIP]
-> _If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter:_
+> If you're not sure what kind of machine you have, open Command Prompt or PowerShell and enter:
 > ```bash
 > systeminfo | find "System Type"
 > ```
