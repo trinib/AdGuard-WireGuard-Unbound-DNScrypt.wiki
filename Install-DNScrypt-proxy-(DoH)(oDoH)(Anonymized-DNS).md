@@ -232,19 +232,19 @@ DONE !
 Use one of the 4 values of the "lb_strategy" parameter. Just add your choosen setting to dnscrypt-proxy.toml.
 
 Always pick the fastest server in the list
-```
+```bash
 lb_strategy = 'first'
 ```
 Randomly choose between the top 2 fastest servers
-```
+```bash
 lb_strategy = 'p2'
 ```
 Randomly choose between the top fastest half of all servers
-```
+```bash
 lb_strategy = 'ph'
 ```
 Just picks any random server from the list
-```
+```bash
 lb_strategy = 'random'
 ```
 > [!NOTE]
