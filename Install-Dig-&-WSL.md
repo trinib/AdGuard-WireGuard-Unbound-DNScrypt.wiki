@@ -16,7 +16,7 @@
 ## Option 2
 ### Use Windows Subsystem for Linux(WSL) to get the latest versions of dig from [dnsutils package](https://packages.debian.org/buster/dnsutils) or [build BIND9](https://github.com/isc-projects/bind9/blob/main/doc/arm/build.inc.rst)
 > [!NOTE]
-> (_Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds._)
+> _Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds._
 
 - Download the latest package:
 
