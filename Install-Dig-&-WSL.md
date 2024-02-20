@@ -2,9 +2,10 @@
 ### [dig manual](https://linux.die.net/man/1/dig)
 
 #
-# Installation
-### BIND9 version [9.16.x](https://www.isc.org/download/) and its tools is the last branch of development with native support for _Windows_
+## Installation (Windows)
 
+> [!WARNING]
+> BIND9 version [9.16.x](https://www.isc.org/download/) and its tools(dig tool) is the last* branch of development with native support for _Windows_
 - [Download zip](https://downloads.isc.org/isc/bind9/9.16.48/BIND9.16.48.x64.zip), open and run `BINDInstall.exe` file.
 
 - Install BIND in the following directory: `C:\Program Files\ISC BIND 9`. Select the `Tools Only check box`.
@@ -15,12 +16,20 @@
 - In the Edit Variables window, click OK. In the System properties window, click OK.
 - Open new terminal window and run `dig -v` to check version and confirm its installed.
 #
-## Option 2
-### Use Windows Subsystem for Linux(WSL) to get the latest versions of dig from [dnsutils package](https://packages.debian.org/buster/dnsutils) or [build BIND9](https://github.com/isc-projects/bind9/blob/main/doc/arm/build.inc.rst)
-> [!CAUTION]
-> Using WSL 2 which is only available in Windows 11 or Windows 10(Version 1903, Build 18362 or later). Use WSL 1 for older builds.
 
-- Download the latest package:
+## Use WSL2 to get the latest* versions of dig for Windows
+[Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/) is a feature of Windows that allows you to run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting. WSL is designed to provide a seamless and productive experience for developers who want to use both Windows and Linux at the same time.
+> [!CAUTION]
+> WSL 2 is available in Windows 11 <br>
+or <br>
+Windows 10 versions :<br>
+>  _**x64 systems**: Version 1903 or later, with Build 18362.1049 or later_.<br>
+>  _**ARM64 systems**: Version 2004 or later, with Build 19041 or later_.<br>
+
+> Use WSL 1 for older builds.
+
+
+#### Download the latest kernel package for WSL2:
 
 [x64 based PC](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi) <br>
 [arm64 based PC](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_arm64.msi)
@@ -44,10 +53,9 @@ dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /nores
 wsl --set-default-version 2
 ```
 
-- Install a Linux distribution from Microsoft Store app or if store is not available, you can download files manually from https://learn.microsoft.com/en-us/windows/wsl/install-manual#downloading-distributions or use command line to install Linux distributions .
+Install a Linux distribution from Microsoft Store app or if store is not available, you can download files manually from https://learn.microsoft.com/en-us/windows/wsl/install-manual#downloading-distributions or use command line to install Linux distributions .
 
-
-  - #### _Command line method_ (easiest method)
+  - #### Method 1 - _Command line_ (easiest)
 
 To get a list of all available distros:
 ```bash
@@ -58,25 +66,28 @@ Install Distro:
 wsl --install -d YourDistroName
 ```
 
-  - #### _Download file method_
+  - #### Method 2 - _Download file_ (more distro options)
 
-Once the distribution has been downloaded, navigate to the folder containing the download and run the following command in that directory _(right click in folder, select "open Powershell here")_, where app-name is the name of the Linux distribution .appx or .appxBundle file.
+Once the distribution has been [downloaded](https://learn.microsoft.com/en-us/windows/wsl/install-manual#downloading-distributions), navigate to the folder containing the file and run the following command from Powershell in that directory _(right click, select "open Powershell here")_, where app-name is the name of the Linux distribution .appx or .appxBundle file.
 ```bash
 Add-AppxPackage .\app_name.appx
 ```
 
 <br>
 
-Once the process of installing your Linux distribution with WSL is complete _(it will be installed to Windows Apps)_, open the distribution using the start menu search.
+Once the process of installing your Linux distribution with WSL is complete _(it will be installed to Windows Apps)_, search and open distro using the start menu search.
 
 <p align="left">
 <img src="https://i.imgur.com/Lzt3RS2.png" width= "300px"></p>
 
 You will be asked to create a username and password for your Linux distribution. Once finish it can be started in PowerShell using `wsl` command and check dig version using `dig -v`.<br>
-If dig not installed, run:
+If dig not installed, get it from [dnsutils package](https://packages.debian.org/buster/dnsutils). Run:
 ```bash
 sudo apt install dnsutils
 ```
+### Optional
+[building BIND9](https://github.com/isc-projects/bind9/blob/main/doc/arm/build.inc.rst) with dig tool
+
 #
 ### For Android install termux from its [repo](https://github.com/termux/termux-app/releases)(PlayStore version is outdated)
 
