@@ -11,10 +11,22 @@
 <a href="https://www.duckdns.org/"><img src="https://i.imgur.com/avh2ROy.png" width=220px height=60px></a>
 
 #
-`OPTIONAL:`Logs are set to save in Pi's home directory(/home/pi).
-If using other OS, change location.<br>For example: `home/username or /root`
+> [!IMPORTANT]
+> In this guide, logs and scripts(cron job) path are set to save in, or point at _**Pi's home directory**_`/home/pi`.<br>
+> For examples, in:
+> ```bash
+> echo url="https://api.dynu.com/nic/update?username=USERNAME&password=PASSWORD" | curl -k -o /home/pi/dynu.log -K -
+> ```
+> ```bash
+> */5 * * * * sudo /home/pi/dynu.sh >/dev/null 2>&1
+> ```
+> If using other OS, change the location - `/home/pi`. For example in Ubuntu is `home/YourUsername`.
 
-`IMPORTANT:`Scripts are set to point at `/home/pi` in crontab(job schedule). If using other OS, set correct path.
+> [!TIP]
+> To check any system's home directory path, Simply type the following command:<br>
+> ```bash
+> echo $HOME
+> ```
 
 
 #        
