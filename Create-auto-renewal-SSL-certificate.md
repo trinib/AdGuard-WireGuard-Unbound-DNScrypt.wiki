@@ -13,7 +13,8 @@ Install script:
 ```bash
 curl https://get.acme.sh | sh -s email=my@example.com
 ```
-`IMPORANT:`_After the installation, you must close the current terminal and reopen it to make the alias take effect._
+> [!IMPORtANT]
+> After the installation, you must close the current terminal and reopen it to make the alias take effect.
 
 ### acme.sh is in constant development, so it's strongly recommended to use the latest code
 
@@ -70,6 +71,8 @@ Go to AdGuard Home admin panel encryption settings:
 - Set certificate private key file
 
 #
+## Issue certificate commands for other services:
+
 ### FreeDNS
 
 Export credentials:
