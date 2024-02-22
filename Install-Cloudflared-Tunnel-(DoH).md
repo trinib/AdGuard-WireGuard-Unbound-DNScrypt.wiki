@@ -80,8 +80,8 @@ sudo systemctl status cloudflared
  `ctrl + c` to exit status window
 #
  
-`IMPORTANT`
-The cloudflared tool will not receive updates through the package manager. However, you should keep the program update to date. You can either do this manually, or automatically with cron script.
+> [!IMPORTANT]
+> The cloudflared tool will not receive updates through the package manager. However, you should keep the program update to date. You can either do this manually, or automatically with cron script.
 
 Open cron file:
 ```bash
