@@ -106,8 +106,8 @@ doh_servers = true
 #or for easier readable & searchable server database: https://theummahentrepreneur.notion.site/DNScrypt-DOH-servers-75553dc433194fd1a4e641f4918611ab
 ##(not all servers support anonymized DNS feature). Using dnscrypt.ca-1 as example that supports it
 
-### For oDoH, REPLACE cloudflare/cloudflare-ipv6 with 'odoh-cloudflare'
-### For DoH(dnscrypt) and anonymized dns, REPLACE cloudflare/cloudflare-ipv6 with 'dnscrypt.ca-1'
+### For oDoH, REMOVE 'cloudflare' + 'cloudflare-ipv6' & ADD 'odoh-cloudflare'
+### For DoH(dnscrypt) and anonymized dns, REMOVE 'cloudflare' + 'cloudflare-ipv6' & ADD 'dnscrypt.ca-1'
 ### For DoH(dnscrypt) and anonymized dns with Cloudflare, only ADD 'dnscrypt.ca-1' to server_names
 server_names = ['cloudflare', 'cloudflare-ipv6']
 ### Example of Quad9 DNS servers with Quad9_DNScrypt anonymized servers:
