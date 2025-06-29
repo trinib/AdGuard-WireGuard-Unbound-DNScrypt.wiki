@@ -80,7 +80,7 @@ Once the process of installing your Linux distribution with WSL is complete _(it
 <p align="left">
 <img src="https://i.imgur.com/Lzt3RS2.png" width= "300px"></p>
 
-You will be asked to create a username and password for your Linux distribution. Once finish it can be started in PowerShell using `wsl` command and check dig version using `dig -v`.<br>
+You will be asked to create a username and password for your Linux distribution. Once finish it can be started in PowerShell using `wsl` command _(might need to set default distro > `wsl -s YourDistroName`)_ and check dig version using `dig -v`.<br>
 If dig not installed, get it from [dnsutils package](https://packages.debian.org/buster/dnsutils). Run:
 ```bash
 sudo apt install dnsutils
